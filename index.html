@@ -668,7 +668,7 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
         </div>
         <div>
           <dt data-i18n="g2t">인원 추가</dt>
-          <dd data-i18n="g2d">기준 인원 초과 시 1인당 20,000원 (전 연령)<small>최대 인원을 초과하는 경우 예약 전 전화로 상담해 주세요. 예약된 인원 외에는 입실할 수 없습니다.</small></dd>
+          <dd data-i18n="g2d">기준 인원 초과 시 1인당 20,000원 (전 연령 · 전 객실 동일) · 입실 시 현장 결제<small>최대 인원을 초과하는 경우 예약 전 전화로 상담해 주세요. 예약된 인원 외에는 입실할 수 없습니다.</small></dd>
         </div>
         <div>
           <dt data-i18n="g3t">야외 바베큐장</dt>
@@ -688,7 +688,7 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
         </div>
         <div>
           <dt data-i18n="g7t">반려동물 동반</dt>
-          <dd data-i18n="g7d">반려동물 동반 입실 불가 (전 객실)</dd>
+          <dd data-i18n="g7d">101호만 반려견 동반 가능 · 마리당 20,000원 (입실 시 현장 결제)<small>101호 외 전 객실은 반려동물 동반 입실이 불가합니다.</small></dd>
         </div>
         <div>
           <dt data-i18n="g8t">예약</dt>
@@ -839,11 +839,12 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
   var ROOMS = [
     {
       id:'101', floor:1, name:'101호', nameEn:'Room 101', filters:[],
-      tags:[], tagsEn:[], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      tags:['반려견 동반 가능'], tagsEn:['Pet-friendly'], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
       price:'69,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'1층에 자리한 원룸형 8평 객실입니다. 차분한 블루그레이 벽과 밝은 원목 바닥, 창가 테이블이 놓여 있습니다.',
       descEn:'An 8-pyeong studio on the 1st floor, with a calm blue-grey wall, bright wood flooring and a table by the window.',
-      note:'',
+      note:'101호에 한해 반려견 동반 입실이 가능합니다 (마리당 20,000원, 입실 시 현장 결제).',
+      noteEn:'Pets are welcome in Room 101 only (₩20,000 per pet, pay on site at check-in).',
       cover:'101-1', coverAlt:'101호 창가 테이블과 바깥을 향한 큰 창',
       coverAltEn:'Window table and a large window facing outside in Room 101',
       photos:['101-1','101-2','101-3','101-4','101-5','101-6'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
@@ -1051,7 +1052,7 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
       g1t: 'Check-in · Check-out',
       g1d: 'Check-in 16:00 · Check-out 11:00<small>Rooms are cleaned between 11:00 and 16:00. Please keep to these times.</small>',
       g2t: 'Extra Guests',
-      g2d: '₩20,000 per extra guest beyond the standard occupancy (any age)<small>If you need more than the maximum occupancy, please call before booking. Unregistered guests may not enter the room.</small>',
+      g2d: '₩20,000 per extra guest beyond the standard occupancy (any age · all rooms) · pay on site at check-in<small>If you need more than the maximum occupancy, please call before booking. Unregistered guests may not enter the room.</small>',
       g3t: 'Outdoor BBQ Area',
       g3d: 'Charcoal + grill set ₩25,000 (pay on site)<small>17:00–21:00 · first three groups only</small>',
       g4t: 'Parking',
@@ -1061,7 +1062,7 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
       g6t: 'Cooking',
       g6d: 'Please cook only in the designated outdoor area and BBQ area<small>For use of the Room 303 kitchenette (induction hob · sink), please call to confirm before booking.</small>',
       g7t: 'Pets',
-      g7d: 'No pets allowed in any room',
+      g7d: 'Room 101 only · ₩20,000 per pet (pay on site at check-in)<small>Pets are not allowed in any other room.</small>',
       g8t: 'Booking',
       g8d: '<a href="https://booking.pension.onda.me/122128/search">ONDA live booking</a><small>Please check the cancellation policy before booking. Choose your dates and room on the ONDA live booking page.</small>',
       locH2: 'A quiet hilltop house<br>overlooking the sea',
