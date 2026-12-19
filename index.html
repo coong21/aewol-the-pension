@@ -105,8 +105,15 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
 .ig{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:.88rem;min-height:44px;padding:0 4px;white-space:nowrap}
 .ig svg{flex:none}
 .nav + .ig{margin-left:6px}
-@media (max-width:900px){ .nav{display:none} .ig{margin-left:auto} }
-@media (max-width:520px){ .brand-en{display:none} .ig span{display:none} .brand-ko{font-size:1.2rem} }
+.lang{display:flex;align-items:center;font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:.98rem;font-weight:600;letter-spacing:.07em;flex:none;margin-left:-6px}
+.lang button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:inherit;font:inherit;letter-spacing:inherit;min-height:44px;padding:0 7px;cursor:pointer;opacity:.62}
+.lang button[aria-pressed="true"]{opacity:1;font-weight:700;border-bottom-color:currentColor}
+.lang button:hover{opacity:1}
+.lang .lang-sep{opacity:.35;font-size:.86em;line-height:1;transform:translateY(-1px)}
+@media (max-width:1080px){ .nav{display:none} .ig{margin-left:auto} .lang{margin-left:0} }
+html[lang="en"] .nav{gap:16px;font-size:.9rem}
+html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-.015em;line-height:1.12}
+@media (max-width:520px){ .brand-en{display:none} .ig span{display:none} .brand-ko{font-size:1.2rem} .top-in{gap:10px} .lang{margin-left:-4px} .lang button{padding:0 6px} html[lang="en"] .brand-ko{font-size:1.04rem;letter-spacing:0} html[lang="en"] .hero h1{font-size:clamp(1.95rem,9vw,2.6rem)} }
 @media (max-width:640px){ :root{--top-h:56px} }
 
 /* ---------- buttons ---------- */
@@ -317,6 +324,9 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
 .map-box iframe{position:relative;z-index:1;display:block;width:100%;height:clamp(250px,34vw,380px);border:0}
 .map-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.88rem}
 .map-links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.map-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.map-cta .btn{flex:1 1 220px}
+.map-cta .btn svg{flex:none}
 .addr{font-family:Hahmlet,serif;font-size:1.22rem;line-height:1.5;margin:0 0 18px;font-weight:600}
 .loc-note{margin:0 0 22px;font-size:.94rem;color:var(--ink-soft);line-height:1.72}
 .loc-note strong{color:var(--ink);font-weight:600}
@@ -416,51 +426,56 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
 </style>
 </head>
 <body>
-<a class="skip" href="#rooms" style="position:absolute;left:-9999px;top:0">객실 바로가기</a>
+<a class="skip" href="#rooms" style="position:absolute;left:-9999px;top:0" data-i18n="skipRooms">객실 바로가기</a>
 
 <header class="top" id="topbar">
   <div class="top-in">
-    <a class="brand" href="#top" aria-label="애월더펜션 맨 위로">
-      <span class="brand-ko">애월더펜션</span>
-      <span class="brand-en">AEWOL THE PENSION</span>
+    <a class="brand" href="#top" aria-label="애월더펜션 맨 위로" data-i18n-attr="aria-label:brandAria">
+      <span class="brand-ko" data-i18n="brandKo">애월더펜션</span>
+      <span class="brand-en" data-i18n="brandEn">AEWOL THE PENSION</span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#winter">겨울의 애월</a>
-      <a href="#rooms">객실</a>
-      <a href="#reviews">후기</a>
-      <a href="#guide">이용 안내</a>
-      <a href="#location">오시는 길</a>
+    <nav class="nav" aria-label="주요 메뉴" data-i18n-attr="aria-label:navAria">
+      <a href="#winter" data-i18n="navWinter">겨울의 애월</a>
+      <a href="#rooms" data-i18n="navRooms">객실</a>
+      <a href="#reviews" data-i18n="navReviews">후기</a>
+      <a href="#guide" data-i18n="navGuide">이용 안내</a>
+      <a href="#location" data-i18n="navLocation">오시는 길</a>
     </nav>
-    <a class="ig" href="https://www.instagram.com/aw_the_pension/" aria-label="애월더펜션 인스타그램 @aw_the_pension">
+    <a class="ig" href="https://www.instagram.com/aw_the_pension/" aria-label="애월더펜션 인스타그램 @aw_the_pension" data-i18n-attr="aria-label:igAria">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
       <span>@aw_the_pension</span>
     </a>
+    <div class="lang" role="group" aria-label="언어 / Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true" aria-label="한국어로 보기">KO</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" data-set-lang="en" aria-pressed="false" aria-label="View in English">EN</button>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <!-- hero -->
-  <section class="hero" aria-label="애월더펜션">
-    <img class="hero-img" src="photos/hero.webp" alt="201호 창가 테이블 너머로 바다 위로 지는 노을" fetchpriority="high" decoding="async">
+  <section class="hero" aria-label="애월더펜션" data-i18n-attr="aria-label:heroAria">
+    <img class="hero-img" src="photos/hero.webp" alt="201호 창가 테이블 너머로 바다 위로 지는 노을" fetchpriority="high" decoding="async" data-i18n-attr="alt:heroAlt">
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-in">
-      <p class="kicker">제주 애월 · 신엄 해안도로 도보 3~5분</p>
-      <h1>바다가 창문 너머로<br>들어오는 집</h1>
-      <p class="hero-lead">애월 해안도로를 따라 걷다 만나는 열 개의 객실. 겨울의 애월은 조용하고, 바다는 더 가까워집니다.</p>
+      <p class="kicker" data-i18n="heroKicker">제주 애월 · 신엄 해안도로 도보 3~5분</p>
+      <h1 data-i18n="heroH1">바다가 창문 너머로<br>들어오는 집</h1>
+      <p class="hero-lead" data-i18n="heroLead">애월 해안도로를 따라 걷다 만나는 열 개의 객실. 겨울의 애월은 조용하고, 바다는 더 가까워집니다.</p>
       <div class="hero-actions">
-        <a class="btn btn-sun" href="https://booking.pension.onda.me/122128/search">온다 실시간 예약</a>
-        <a class="btn btn-ghost" href="tel:+821048695777">전화 문의 <span class="num">010-4869-5777</span></a>
+        <a class="btn btn-sun" href="https://booking.pension.onda.me/122128/search" data-i18n="bookOnda">온다 실시간 예약</a>
+        <a class="btn btn-ghost" href="tel:+821048695777" data-i18n="heroCall">전화 문의 <span class="num">010-4869-5777</span></a>
       </div>
     </div>
   </section>
 
   <!-- facts -->
-  <section class="facts" aria-label="한눈에 보기">
+  <section class="facts" aria-label="한눈에 보기" data-i18n-attr="aria-label:factsAria">
     <ul>
-      <li><strong>잔디 마당</strong><span>조용한 마을의 소담한 앞마당</span></li>
-      <li><strong class="num">16:00 / 11:00</strong><span>체크인 / 체크아웃</span></li>
-      <li><strong class="num">3~5<small>분</small></strong><span>애월 해안도로까지 도보</span></li>
-      <li><strong class="num">25,000<small>원</small></strong><span>야외 바베큐장 · 숯 + 그릴 세트</span></li>
+      <li><strong data-i18n="fact1t">잔디 마당</strong><span data-i18n="fact1s">조용한 마을의 소담한 앞마당</span></li>
+      <li><strong class="num">16:00 / 11:00</strong><span data-i18n="fact2s">체크인 / 체크아웃</span></li>
+      <li><strong class="num" data-i18n="fact3t">3~5<small>분</small></strong><span data-i18n="fact3s">애월 해안도로까지 도보</span></li>
+      <li><strong class="num" data-i18n="fact4t">25,000<small>원</small></strong><span data-i18n="fact4s">야외 바베큐장 · 숯 + 그릴 세트</span></li>
     </ul>
   </section>
 
@@ -468,27 +483,27 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
   <section class="winter" id="winter">
     <div class="wrap">
       <header class="sec-head">
-        <h2>겨울의 애월,<br>조용히 머무는 법</h2>
-        <p>비수기의 애월은 한적합니다. 창밖의 겨울 바다를 바라보며 온수 자쿠지에 몸을 담그거나, 방 안에서 영화 한 편을 보는 것만으로 충분한 밤입니다.</p>
+        <h2 data-i18n="winterH2">겨울의 애월,<br>조용히 머무는 법</h2>
+        <p data-i18n="winterP">비수기의 애월은 한적합니다. 창밖의 겨울 바다를 바라보며 온수 자쿠지에 몸을 담그거나, 방 안에서 영화 한 편을 보는 것만으로 충분한 밤입니다.</p>
       </header>
 
       <article class="feature">
         <figure class="feature-media">
-          <img src="photos/303-8.webp" alt="303호 욕실, 원목으로 마감한 천창 아래 실내 자쿠지" loading="lazy" decoding="async">
-          <figcaption class="plate"><span class="num">303</span>호</figcaption>
+          <img src="photos/303-8.webp" alt="303호 욕실, 원목으로 마감한 천창 아래 실내 자쿠지" loading="lazy" decoding="async" data-i18n-attr="alt:featAlt">
+          <figcaption class="plate" data-i18n="featPlate"><span class="num">303</span>호</figcaption>
         </figure>
         <div class="feature-text">
-          <h3>온수 자쿠지에 몸을 담그고,<br>방 안에서 영화 한 편</h3>
-          <p>303호는 3층 오션뷰 패밀리룸입니다. 천창 아래 원목으로 둘러싸인 실내 자쿠지는 온수 무료, 벽면 빔프로젝터로 넷플릭스를 볼 수 있습니다. 기준 4인·최대 5인이라 가족 여행에 좋습니다.</p>
+          <h3 data-i18n="featH3">온수 자쿠지에 몸을 담그고,<br>방 안에서 영화 한 편</h3>
+          <p data-i18n="featP">303호는 3층 오션뷰 패밀리룸입니다. 천창 아래 원목으로 둘러싸인 실내 자쿠지는 온수 무료, 벽면 빔프로젝터로 넷플릭스를 볼 수 있습니다. 기준 4인·최대 5인이라 가족 여행에 좋습니다.</p>
           <ul class="check">
-            <li>실내 자쿠지 · 온수 무료</li>
-            <li>빔프로젝터 설치 · 넷플릭스</li>
-            <li>주방 시설 (인덕션 · 싱크대)</li>
-            <li>오션뷰 · 약 26㎡ (8평)</li>
+            <li data-i18n="featC1">실내 자쿠지 · 온수 무료</li>
+            <li data-i18n="featC2">빔프로젝터 설치 · 넷플릭스</li>
+            <li data-i18n="featC3">주방 시설 (인덕션 · 싱크대)</li>
+            <li data-i18n="featC4">오션뷰 · 약 26㎡ (8평)</li>
           </ul>
           <div class="feature-foot">
-            <p class="price"><span class="num">169,000</span>원~ <small>/ 1박</small></p>
-            <button class="text-btn" type="button" data-open="303">303호 자세히 보기
+            <p class="price" data-i18n="featPrice"><span class="num">169,000</span>원~ <small>/ 1박</small></p>
+            <button class="text-btn" type="button" data-open="303"><span data-i18n="featBtn">303호 자세히 보기</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
@@ -497,26 +512,26 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
 
       <div class="notes">
         <article class="note">
-          <h3>302호 · 복층 오션뷰</h3>
-          <p>아래층 거실·침실에서 계단으로 위층 다락까지 이어지는 14평 복층형. 둥근 창으로 바다를 담았고, 기준 4인·최대 5인입니다.</p>
-          <p class="price"><span class="num">129,000</span>원~ <small>/ 1박</small></p>
-          <button class="text-btn" type="button" data-open="302">자세히 보기
+          <h3 data-i18n="note1h">302호 · 복층 오션뷰</h3>
+          <p data-i18n="note1p">아래층 거실·침실에서 계단으로 위층 다락까지 이어지는 14평 복층형. 둥근 창으로 바다를 담았고, 기준 4인·최대 5인입니다.</p>
+          <p class="price" data-i18n="note1price"><span class="num">129,000</span>원~ <small>/ 1박</small></p>
+          <button class="text-btn" type="button" data-open="302"><span data-i18n="note1btn">자세히 보기</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </article>
         <article class="note">
-          <h3>오션뷰 7만원대 · 201·202·203·301호</h3>
-          <p>2·3층 오션뷰 원룸형 8평. 창가 테이블에 앉으면 바다와 노을이 창 가득 들어옵니다.</p>
-          <p class="price"><span class="num">79,000</span>원~ <small>/ 1박</small></p>
-          <button class="text-btn" type="button" data-open="201">201호 자세히 보기
+          <h3 data-i18n="note2h">오션뷰 7만원대 · 201·202·203·301호</h3>
+          <p data-i18n="note2p">2·3층 오션뷰 원룸형 8평. 창가 테이블에 앉으면 바다와 노을이 창 가득 들어옵니다.</p>
+          <p class="price" data-i18n="note2price"><span class="num">79,000</span>원~ <small>/ 1박</small></p>
+          <button class="text-btn" type="button" data-open="201"><span data-i18n="note2btn">201호 자세히 보기</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </article>
         <article class="note">
-          <h3>5~6만원대 · 304·101·204·205호</h3>
-          <p>가볍게 머물기 좋은 원룸형 8평 객실. 304호는 3층, 101호는 1층, 204·205호는 2층에 있습니다.</p>
-          <p class="price"><span class="num">59,000</span>원~ <small>/ 1 박</small></p>
-          <button class="text-btn" type="button" data-open="304">304호 자세히 보기
+          <h3 data-i18n="note3h">5~6만원대 · 304·101·204·205호</h3>
+          <p data-i18n="note3p">가볍게 머물기 좋은 원룸형 8평 객실. 304호는 3층, 101호는 1층, 204·205호는 2층에 있습니다.</p>
+          <p class="price" data-i18n="note3price"><span class="num">59,000</span>원~ <small>/ 1박</small></p>
+          <button class="text-btn" type="button" data-open="304"><span data-i18n="note3btn">304호 자세히 보기</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </article>
@@ -528,19 +543,19 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
   <section class="rooms" id="rooms">
     <div class="wrap">
       <header class="sec-head">
-        <h2>열 개의 객실</h2>
-        <p>1층 101호, 2층 201~205호, 3층 301~304호. 같은 원룸형 8평이라도 층과 창마다 풍경이 다릅니다. 보고 싶은 조건으로 골라 보세요.</p>
+        <h2 data-i18n="roomsH2">열 개의 객실</h2>
+        <p data-i18n="roomsP">1층 101호, 2층 201~205호, 3층 301~304호. 같은 원룸형 8평이라도 층과 창마다 풍경이 다릅니다. 보고 싶은 조건으로 골라 보세요.</p>
       </header>
 
-      <div class="filters" role="group" aria-label="객실 필터">
-        <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">10</span></button>
-        <button class="chip" type="button" data-filter="ocean" aria-pressed="false">오션뷰 <span class="n">6</span></button>
-        <button class="chip" type="button" data-filter="special" aria-pressed="false">복층·자쿠지 <span class="n">2</span></button>
+      <div class="filters" role="group" aria-label="객실 필터" data-i18n-attr="aria-label:filtersAria">
+        <button class="chip is-on" type="button" data-filter="all" aria-pressed="true" data-i18n="chipAll">전체 <span class="n">10</span></button>
+        <button class="chip" type="button" data-filter="ocean" aria-pressed="false" data-i18n="chipOcean">오션뷰 <span class="n">6</span></button>
+        <button class="chip" type="button" data-filter="special" aria-pressed="false" data-i18n="chipSpecial">복층·자쿠지 <span class="n">2</span></button>
       </div>
 
       <div id="floors"></div>
 
-      <p class="rooms-note">표시된 요금은 1박 기준 최저 요금이며, 날짜·시즌·인원에 따라 달라집니다. 실시간 요금과 예약 가능 여부는 <a href="https://booking.pension.onda.me/122128/search">온다 실시간 예약 페이지</a>에서 확인하세요.</p>
+      <p class="rooms-note" data-i18n="roomsNote">표시된 요금은 1박 기준 최저 요금이며, 날짜·시즌·인원에 따라 달라집니다. 실시간 요금과 예약 가능 여부는 <a href="https://booking.pension.onda.me/122128/search">온다 실시간 예약 페이지</a>에서 확인하세요.</p>
     </div>
   </section>
 
@@ -548,13 +563,13 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
   <section class="reviews" id="reviews">
     <div class="wrap">
       <header class="sec-head">
-        <h2>방문자 후기,<br>블로그 리뷰</h2>
-        <p>직접 다녀오신 분들이 남긴 기록입니다. 침구의 청결함과 가성비 좋은 오션뷰는 후기마다 빠지지 않고 나오는 이야기예요.</p>
+        <h2 data-i18n="revH2">방문자 후기,<br>블로그 리뷰</h2>
+        <p data-i18n="revP">직접 다녀오신 분들이 남긴 기록입니다. 침구의 청결함과 가성비 좋은 오션뷰는 후기마다 빠지지 않고 나오는 이야기예요.</p>
       </header>
 
       <div class="rating">
         <div class="rating-score">
-          <span class="rating-stars" role="img" aria-label="별점 5점 만점에 4.9점">
+          <span class="rating-stars" role="img" aria-label="별점 5점 만점에 4.9점" data-i18n-attr="aria-label:starsAria">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg>
@@ -564,78 +579,78 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
           <span class="rating-number"><strong class="num">4.9</strong><span class="num">/ 5.0</span></span>
         </div>
         <div class="rating-body">
-          <p class="rating-title">Google 지도 평점 · 리뷰 <span class="num">13</span>건</p>
-          <p class="rating-sub">최근 방문자 후기에서 <strong>침구 청결</strong>과 <strong>편안한 매트리스</strong>가 특히 자주 언급됐어요.</p>
+          <p class="rating-title" data-i18n="ratingTitle">Google 지도 평점 · 리뷰 <span class="num">13</span>건</p>
+          <p class="rating-sub" data-i18n="ratingSub">최근 방문자 후기에서 <strong>침구 청결</strong>과 <strong>편안한 매트리스</strong>가 특히 자주 언급됐어요.</p>
         </div>
         <div class="rating-actions">
-          <a class="btn btn-sun" href="https://map.naver.com/v5/entry/place/1449243330?placePath=%2Fhome" target="_blank" rel="noopener">네이버 플레이스에서 후기 더 보기</a>
-          <a class="btn btn-line" href="https://maps.google.com/?cid=1527398007920155965" target="_blank" rel="noopener">구글 지도에서 보기</a>
+          <a class="btn btn-sun" href="https://map.naver.com/v5/entry/place/1449243330?placePath=%2Fhome" target="_blank" rel="noopener" data-i18n="revBtnNaver">네이버 플레이스에서 후기 더 보기</a>
+          <a class="btn btn-line" href="https://maps.google.com/?cid=1527398007920155965" target="_blank" rel="noopener" data-i18n="revBtnGoogle">구글 지도에서 보기</a>
         </div>
       </div>
 
       <div class="review-grid">
         <article class="review-card">
           <div class="review-top">
-            <span class="review-src">네이버 블로그</span>
-            <span class="review-meta"><span class="num">2026.11.17</span> · 302호 복층 숙박</span>
+            <span class="review-src" data-i18n="revSrc">네이버 블로그</span>
+            <span class="review-meta" data-i18n="revMeta1"><span class="num">2026.11.17</span> · 302호 복층 숙박</span>
           </div>
-          <h3>제주 공항 근처 가성비 숙소 추천! 302호 복층 '애월더펜션' 내돈내산 솔직 후기</h3>
-          <p class="review-quote">3명이 묵기 좋은 302호 복층 객실. 셀프 체크인이 편하고 화장실까지 물때 없이 깔끔했다고 해요. 수건 6장과 일회용 샤워타월, 객실 안 정수기까지 넉넉하게 갖춰져 가성비가 좋았대요.</p>
-          <ul class="review-tags">
+          <h3 data-i18n="revTitle1">제주 공항 근처 가성비 숙소 추천! 302호 복층 '애월더펜션' 내돈내산 솔직 후기</h3>
+          <p class="review-quote" data-i18n="revQuote1">3명이 묵기 좋은 302호 복층 객실. 셀프 체크인이 편하고 화장실까지 물때 없이 깔끔했다고 해요. 수건 6장과 일회용 샤워타월, 객실 안 정수기까지 넉넉하게 갖춰져 가성비가 좋았대요.</p>
+          <ul class="review-tags" data-i18n="revTags1">
             <li>302호 복층</li>
             <li>셀프 체크인</li>
             <li>깔끔한 화장실</li>
             <li>정수기·넉넉한 수건</li>
           </ul>
-          <a class="text-btn" href="https://blog.naver.com/leave_seoul/224478327857" target="_blank" rel="noopener">블로그 후기 읽기
+          <a class="text-btn" href="https://blog.naver.com/leave_seoul/224478327857" target="_blank" rel="noopener"><span data-i18n="revLink">블로그 후기 읽기</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
         </article>
 
         <article class="review-card">
           <div class="review-top">
-            <span class="review-src">네이버 블로그</span>
-            <span class="review-meta"><span class="num">2024.12.22</span> · 201호 숙박</span>
+            <span class="review-src" data-i18n="revSrc">네이버 블로그</span>
+            <span class="review-meta" data-i18n="revMeta2"><span class="num">2024.12.22</span> · 201호 숙박</span>
           </div>
-          <h3>[애월 펜션] 가성비 힐링 숙소 애월더펜션</h3>
-          <p class="review-quote">군더더기 없는 깔끔한 숙소라는 평이에요. 청결한 화이트 침구, 따뜻한 온돌, 객실 안 정수기·전자레인지·와인오프너, 비대면 셀프 체크인이 편리했다고 전합니다.</p>
-          <ul class="review-tags">
+          <h3 data-i18n="revTitle2">[애월 펜션] 가성비 힐링 숙소 애월더펜션</h3>
+          <p class="review-quote" data-i18n="revQuote2">군더더기 없는 깔끔한 숙소라는 평이에요. 청결한 화이트 침구, 따뜻한 온돌, 객실 안 정수기·전자레인지·와인오프너, 비대면 셀프 체크인이 편리했다고 전합니다.</p>
+          <ul class="review-tags" data-i18n="revTags2">
             <li>화이트 침구</li>
             <li>온돌</li>
             <li>정수기·전자레인지</li>
             <li>비대면 셀프 체크인</li>
           </ul>
-          <a class="text-btn" href="https://m.blog.naver.com/hyejung090909/223701969034" target="_blank" rel="noopener">블로그 후기 읽기
+          <a class="text-btn" href="https://m.blog.naver.com/hyejung090909/223701969034" target="_blank" rel="noopener"><span data-i18n="revLink">블로그 후기 읽기</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
         </article>
 
         <article class="review-card">
           <div class="review-top">
-            <span class="review-src">네이버 블로그</span>
-            <span class="review-meta"><span class="num">2024.06.08</span> · 201호 숙박</span>
+            <span class="review-src" data-i18n="revSrc">네이버 블로그</span>
+            <span class="review-meta" data-i18n="revMeta3"><span class="num">2024.06.08</span> · 201호 숙박</span>
           </div>
-          <h3>제주 애월 펜션, 가성비 좋은 애월더펜션 오션뷰 201호</h3>
-          <p class="review-quote">뽀송한 침구와 먼지 없는 객실, 야자수 사이로 보이는 바다 전망이 좋았다고 해요. 도보 5분 거리에 편의점이 있고, 객실 안 정수기와 넉넉한 수건까지 갖춰져 가성비가 뛰어났다고 전합니다.</p>
-          <ul class="review-tags">
+          <h3 data-i18n="revTitle3">제주 애월 펜션, 가성비 좋은 애월더펜션 오션뷰 201호</h3>
+          <p class="review-quote" data-i18n="revQuote3">뽀송한 침구와 먼지 없는 객실, 야자수 사이로 보이는 바다 전망이 좋았다고 해요. 도보 5분 거리에 편의점이 있고, 객실 안 정수기와 넉넉한 수건까지 갖춰져 가성비가 뛰어났다고 전합니다.</p>
+          <ul class="review-tags" data-i18n="revTags3">
             <li>뽀송한 침구</li>
             <li>야자수 사이 바다 전망</li>
             <li>도보 5분 편의점</li>
             <li>가성비</li>
           </ul>
-          <a class="text-btn" href="https://m.blog.naver.com/PostView.naver?blogId=feb__24th&amp;logNo=223472967827" target="_blank" rel="noopener">블로그 후기 읽기
+          <a class="text-btn" href="https://m.blog.naver.com/PostView.naver?blogId=feb__24th&amp;logNo=223472967827" target="_blank" rel="noopener"><span data-i18n="revLink">블로그 후기 읽기</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
         </article>
       </div>
 
       <div class="reviews-more">
-        <a class="btn btn-line" href="https://search.naver.com/search.naver?where=blog&amp;query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94%EB%8D%94%ED%8E%9C%EC%85%98" target="_blank" rel="noopener">네이버 블로그 후기 전체 보기
+        <a class="btn btn-line" href="https://search.naver.com/search.naver?where=blog&amp;query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94%EB%8D%94%ED%8E%9C%EC%85%98" target="_blank" rel="noopener"><span data-i18n="revMore">네이버 블로그 후기 전체 보기</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </a>
       </div>
 
-      <p class="reviews-note">Google 지도 평점은 2026년 12월 기준이며, 네이버 블로그 후기는 작성자 개인의 경험을 담고 있습니다.</p>
+      <p class="reviews-note" data-i18n="revNote">Google 지도 평점은 2026년 12월 기준이며, 네이버 블로그 후기는 작성자 개인의 경험을 담고 있습니다.</p>
     </div>
   </section>
 
@@ -643,41 +658,41 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
   <section class="guide" id="guide">
     <div class="wrap">
       <header class="sec-head">
-        <h2>머무는 동안<br>알아 두면 좋은 것</h2>
-        <p>예약 전에 한 번 읽어 주세요. 아래 내용은 숙소 이용 규정을 정리한 것입니다.</p>
+        <h2 data-i18n="guideH2">머무는 동안<br>알아 두면 좋은 것</h2>
+        <p data-i18n="guideP">예약 전에 한 번 읽어 주세요. 아래 내용은 숙소 이용 규정을 정리한 것입니다.</p>
       </header>
       <dl class="guide-grid">
         <div>
-          <dt>체크인 · 체크아웃</dt>
-          <dd>체크인 16:00 · 체크아웃 11:00<small>11시부터 16시까지는 객실 정비 시간입니다. 시간을 꼭 지켜 주세요.</small></dd>
+          <dt data-i18n="g1t">체크인 · 체크아웃</dt>
+          <dd data-i18n="g1d">체크인 16:00 · 체크아웃 11:00<small>11시부터 16시까지는 객실 정비 시간입니다. 시간을 꼭 지켜 주세요.</small></dd>
         </div>
         <div>
-          <dt>인원 추가</dt>
-          <dd>기준 인원 초과 시 1인당 20,000원 (전 연령)<small>최대 인원을 초과하는 경우 예약 전 전화로 상담해 주세요. 예약된 인원 외에는 입실할 수 없습니다.</small></dd>
+          <dt data-i18n="g2t">인원 추가</dt>
+          <dd data-i18n="g2d">기준 인원 초과 시 1인당 20,000원 (전 연령)<small>최대 인원을 초과하는 경우 예약 전 전화로 상담해 주세요. 예약된 인원 외에는 입실할 수 없습니다.</small></dd>
         </div>
         <div>
-          <dt>야외 바베큐장</dt>
-          <dd>숯 + 그릴 세트 25,000원 (현장 결제)<small>17:00~21:00 · 선착순 3팀</small></dd>
+          <dt data-i18n="g3t">야외 바베큐장</dt>
+          <dd data-i18n="g3d">숯 + 그릴 세트 25,000원 (현장 결제)<small>17:00~21:00 · 선착순 3팀</small></dd>
         </div>
         <div>
-          <dt>주차</dt>
-          <dd>펜션 내 주차 가능</dd>
+          <dt data-i18n="g4t">주차</dt>
+          <dd data-i18n="g4d">펜션 내 주차 가능</dd>
         </div>
         <div>
-          <dt>금연</dt>
-          <dd>전 객실 금연</dd>
+          <dt data-i18n="g5t">금연</dt>
+          <dd data-i18n="g5d">전 객실 금연</dd>
         </div>
         <div>
-          <dt>객실 내 조리</dt>
-          <dd>실외 지정 장소 및 바베큐장 이용<small>303호 주방 시설(인덕션·싱크대) 이용 안내는 예약 전 전화로 확인해 주세요.</small></dd>
+          <dt data-i18n="g6t">객실 내 조리</dt>
+          <dd data-i18n="g6d">실외 지정 장소 및 바베큐장 이용<small>303호 주방 시설(인덕션·싱크대) 이용 안내는 예약 전 전화로 확인해 주세요.</small></dd>
         </div>
         <div>
-          <dt>반려동물 동반</dt>
-          <dd>반려동물 동반 입실 불가 (전 객실)</dd>
+          <dt data-i18n="g7t">반려동물 동반</dt>
+          <dd data-i18n="g7d">반려동물 동반 입실 불가 (전 객실)</dd>
         </div>
         <div>
-          <dt>예약</dt>
-          <dd><a href="https://booking.pension.onda.me/122128/search">온다 실시간 예약</a><small>예약 전 취소 수수료를 꼭 확인해 주세요. 온다 실시간 예약에서 날짜와 객실을 골라 예약할 수 있습니다.</small></dd>
+          <dt data-i18n="g8t">예약</dt>
+          <dd data-i18n="g8d"><a href="https://booking.pension.onda.me/122128/search">온다 실시간 예약</a><small>예약 전 취소 수수료를 꼭 확인해 주세요. 온다 실시간 예약에서 날짜와 객실을 골라 예약할 수 있습니다.</small></dd>
         </div>
       </dl>
     </div>
@@ -687,39 +702,45 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
   <section class="location" id="location">
     <div class="wrap">
       <header class="sec-head">
-        <h2>조용한 언덕 위,<br>바다가 내려다보이는 집</h2>
-        <p>애월 해안도로에서 한 골 안쪽, 신엄안3길 언덕에 자리합니다. 밤에는 차 소음 없이 조용하고, 언덕만 내려가면 해안도로와 신엄포구, GS25 편의점이 도보 3~5분 거리입니다.</p>
+        <h2 data-i18n="locH2">조용한 언덕 위,<br>바다가 내려다보이는 집</h2>
+        <p data-i18n="locP">애월 해안도로에서 한 골 안쪽, 신엄안3길 언덕에 자리합니다. 밤에는 차 소음 없이 조용하고, 언덕만 내려가면 해안도로와 신엄포구, GS25 편의점이 도보 3~5분 거리입니다.</p>
       </header>
       <div class="loc-grid">
         <div>
           <div class="map-box">
             <span class="map-hint" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <span>지도가 보이지 않으면<br>아래 ‘구글 지도에서 보기’를 눌러 주세요</span>
+              <span data-i18n="mapHint">지도가 보이지 않으면<br>아래 ‘구글 지도에서 보기’를 눌러 주세요</span>
             </span>
-            <iframe src="https://maps.google.com/maps?q=33.4733139,126.3543098&z=16&output=embed&hl=ko" title="애월더펜션 위치 지도" loading="lazy"></iframe>
+            <iframe src="https://maps.google.com/maps?q=33.4733139,126.3543098&z=16&output=embed&hl=ko" title="애월더펜션 위치 지도" loading="lazy" data-i18n-attr="title:mapTitle"></iframe>
+          </div>
+          <div class="map-cta">
+            <a class="btn btn-sun" href="https://map.naver.com/p/entry/place/1449243330" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span data-i18n="naverMapBtn">네이버 지도에서 보기</span>
+            </a>
           </div>
           <p class="map-links">
-            <a href="https://maps.google.com/?cid=1527398007920155965&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA">구글 지도에서 보기</a>
-            <a href="https://map.naver.com/v5/entry/place/1449243330?placePath=%2Fhome">네이버 플레이스에서 보기</a>
+            <a href="https://maps.google.com/?cid=1527398007920155965&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" data-i18n="linkGoogle">구글 지도에서 보기</a>
+            <a href="https://map.naver.com/v5/entry/place/1449243330?placePath=%2Fhome" data-i18n="linkNaver">네이버 플레이스에서 보기</a>
           </p>
         </div>
         <div>
-          <p class="addr">제주특별자치도 제주시<br>애월읍 신엄안3길 136-14</p>
-          <p class="loc-note">해안도로 바로 앞이 아닌 안쪽 언덕(<strong>신엄안3길</strong>)에 있어 밤에는 조용하고, 창밖으로 바다가 내려다보입니다. 아래 해안도로를 따라 카페와 맛집이 이어지고, 인근 호텔가의 전기차 충전소도 가까워 전기차 여행에 편합니다.</p>
-          <ul class="nearby" aria-label="주변까지 거리">
-            <li><span>애월 해안도로</span><em>도보 3~5분</em></li>
-            <li><span>신엄항(신엄포구) 산책로</span><em>도보 3~5분</em></li>
-            <li><span>GS25 편의점</span><em>도보 3~5분</em></li>
-            <li><span>곽지해수욕장</span><em>차로 약 13분 · 6.0km</em></li>
-            <li><span>한담해변 · 한담해안산책로</span><em>차로 약 11분 · 5.5km</em></li>
-            <li><span>제주국제공항</span><em>차로 약 31분 · 16.3km</em></li>
+          <p class="addr" data-i18n="addr">제주특별자치도 제주시<br>애월읍 신엄안3길 136-14</p>
+          <p class="loc-note" data-i18n="locNote">해안도로 바로 앞이 아닌 안쪽 언덕(<strong>신엄안3길</strong>)에 있어 밤에는 조용하고, 창밖으로 바다가 내려다보입니다. 아래 해안도로를 따라 카페와 맛집이 이어지고, 인근 호텔가의 전기차 충전소도 가까워 전기차 여행에 편합니다.</p>
+          <ul class="nearby" aria-label="주변까지 거리" data-i18n-attr="aria-label:nearbyAria">
+            <li data-i18n="nb1"><span>애월 해안도로</span><em>도보 3~5분</em></li>
+            <li data-i18n="nb2"><span>신엄항(신엄포구) 산책로</span><em>도보 3~5분</em></li>
+            <li data-i18n="nb3"><span>GS25 편의점</span><em>도보 3~5분</em></li>
+            <li data-i18n="nb4"><span>곽지해수욕장</span><em>차로 약 13분 · 6.0km</em></li>
+            <li data-i18n="nb5"><span>한담해변 · 한담해안산책로</span><em>차로 약 11분 · 5.5km</em></li>
+            <li data-i18n="nb6"><span>제주국제공항</span><em>차로 약 31분 · 16.3km</em></li>
           </ul>
-          <div class="contact-list" aria-label="연락처">
-            <a href="tel:+821048695777"><b>전화</b><span>010-4869-5777</span></a>
-            <a href="mailto:awthepension@naver.com"><b>이메일</b><span>awthepension@naver.com</span></a>
-            <a href="https://www.instagram.com/aw_the_pension/"><b>인스타그램</b><span>@aw_the_pension</span></a>
-            <a href="https://booking.pension.onda.me/122128/search"><b>실시간 예약</b><span>온다 실시간 예약 페이지 열기</span></a>
+          <div class="contact-list" aria-label="연락처" data-i18n-attr="aria-label:contactAria">
+            <a href="tel:+821048695777" data-i18n="c1"><b>전화</b><span>010-4869-5777</span></a>
+            <a href="mailto:awthepension@naver.com" data-i18n="c2"><b>이메일</b><span>awthepension@naver.com</span></a>
+            <a href="https://www.instagram.com/aw_the_pension/" data-i18n="c3"><b>인스타그램</b><span>@aw_the_pension</span></a>
+            <a href="https://booking.pension.onda.me/122128/search" data-i18n="c4"><b>실시간 예약</b><span>온다 실시간 예약 페이지 열기</span></a>
           </div>
         </div>
       </div>
@@ -731,24 +752,24 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <p class="foot-brand">애월더펜션</p>
-        <p>제주특별자치도 제주시 애월읍 신엄안3길 136-14</p>
+        <p class="foot-brand" data-i18n="footBrand">애월더펜션</p>
+        <p data-i18n="footAddr">제주특별자치도 제주시 애월읍 신엄안3길 136-14</p>
       </div>
       <div class="foot-links">
-        <a href="https://booking.pension.onda.me/122128/search">온다 실시간 예약</a>
-        <a href="tel:+821048695777">010-4869-5777</a>
+        <a href="https://booking.pension.onda.me/122128/search" data-i18n="footBook">온다 실시간 예약</a>
+        <a href="tel:+821048695777" data-i18n="footPhone">010-4869-5777</a>
         <a href="https://www.instagram.com/aw_the_pension/">@aw_the_pension</a>
         <a href="mailto:awthepension@naver.com">awthepension@naver.com</a>
       </div>
     </div>
-    <p class="biz">제주 애월더펜션 · 대표 배인순 · 사업자등록번호 306-08-92326 · 체크인 16:00 / 체크아웃 11:00 · 예약 문의 010-5578-5540</p>
+    <p class="biz" data-i18n="biz">제주 애월더펜션 · 대표 배인순 · 사업자등록번호 306-08-92326 · 체크인 16:00 / 체크아웃 11:00 · 예약 문의 010-5578-5540</p>
   </div>
 </footer>
 
-<nav class="dock" aria-label="예약 및 문의">
+<nav class="dock" aria-label="예약 및 문의" data-i18n-attr="aria-label:dockAria">
   <div class="dock-in">
-    <a class="btn btn-sun" href="https://booking.pension.onda.me/122128/search">온다 실시간 예약</a>
-    <a class="btn btn-line" href="tel:+821048695777">전화 문의</a>
+    <a class="btn btn-sun" href="https://booking.pension.onda.me/122128/search" data-i18n="bookOnda">온다 실시간 예약</a>
+    <a class="btn btn-line" href="tel:+821048695777" data-i18n="callUs">전화 문의</a>
   </div>
 </nav>
 
@@ -757,20 +778,20 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <div class="sheet-head">
       <div>
-        <h2 id="sheet-title">객실</h2>
+        <h2 id="sheet-title" data-i18n="sheetTitle">객실</h2>
         <p class="sheet-sub" id="sheet-sub"></p>
       </div>
-      <button class="close" type="button" id="sheet-close" aria-label="닫기">
+      <button class="close" type="button" id="sheet-close" aria-label="닫기" data-i18n-attr="aria-label:closeAria">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <div class="sheet-scroll" id="sheet-scroll">
       <div class="gal-wrap">
-        <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="객실 사진"></div>
-        <button class="gal-btn prev" type="button" id="gal-prev" aria-label="이전 사진">
+        <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="객실 사진" data-i18n-attr="aria-label:galleryAria"></div>
+        <button class="gal-btn prev" type="button" id="gal-prev" aria-label="이전 사진" data-i18n-attr="aria-label:prevAria">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <button class="gal-btn next" type="button" id="gal-next" aria-label="다음 사진">
+        <button class="gal-btn next" type="button" id="gal-next" aria-label="다음 사진" data-i18n-attr="aria-label:nextAria">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
         <span class="gal-count" id="gal-count">1 / 1</span>
@@ -780,26 +801,26 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
         <div class="sheet-tags" id="sheet-tags"></div>
         <p class="sheet-desc" id="sheet-desc"></p>
         <dl class="spec">
-          <div><dt>객실형태</dt><dd id="spec-form"></dd></div>
-          <div><dt>객실넓이</dt><dd id="spec-area"></dd></div>
-          <div><dt>인원</dt><dd id="spec-cap"></dd></div>
-          <div><dt>객실구조</dt><dd id="spec-struct"></dd></div>
+          <div><dt data-i18n="specForm">객실형태</dt><dd id="spec-form"></dd></div>
+          <div><dt data-i18n="specArea">객실넓이</dt><dd id="spec-area"></dd></div>
+          <div><dt data-i18n="specCap">인원</dt><dd id="spec-cap"></dd></div>
+          <div><dt data-i18n="specStruct">객실구조</dt><dd id="spec-struct"></dd></div>
         </dl>
         <div class="amen">
-          <p class="amen-h">구비시설</p>
+          <p class="amen-h" data-i18n="amenH">구비시설</p>
           <ul id="sheet-amen"></ul>
         </div>
         <p class="sheet-note" id="sheet-note" hidden></p>
         <div class="sheet-price">
-          <span>기준 요금 (1박)</span>
-          <strong><span class="num" id="spec-price"></span>원~ <small>/ 1 박</small></strong>
+          <span data-i18n="priceLabel">기준 요금 (1박)</span>
+          <strong id="spec-price-wrap"><span data-i18n="priceFrom"></span><span class="num" id="spec-price"></span><span data-i18n="priceUnit">원~</span> <small data-i18n="pricePerNight">/ 1 박</small></strong>
         </div>
-        <p class="fine">요금은 날짜·시즌·인원에 따라 달라질 수 있습니다. 실시간 요금과 예약 가능 여부는 온다 실시간 예약 페이지에서 확인해 주세요.</p>
+        <p class="fine" data-i18n="fine">요금은 날짜·시즌·인원에 따라 달라질 수 있습니다. 실시간 요금과 예약 가능 여부는 온다 실시간 예약 페이지에서 확인해 주세요.</p>
       </div>
     </div>
     <div class="sheet-foot">
-      <a class="btn btn-sun" href="https://booking.pension.onda.me/122128/search">온다 실시간 예약</a>
-      <a class="btn btn-line" href="tel:+821048695777">전화 문의</a>
+      <a class="btn btn-sun" href="https://booking.pension.onda.me/122128/search" data-i18n="bookOnda">온다 실시간 예약</a>
+      <a class="btn btn-line" href="tel:+821048695777" data-i18n="callUs">전화 문의</a>
     </div>
   </div>
 </div>
@@ -808,99 +829,126 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
 (function(){
   'use strict';
 
+  var LANG_KEY = 'aewol-lang';
+  var lang = 'ko';
+  var koTitle = document.title;
+
   var BASE_AMEN = ['냉장고','드라이기','식탁','에어컨','욕실용품','전자레인지','커피포트','타월','TV','화장실'];
+  var BASE_AMEN_EN = ['Refrigerator','Hair dryer','Dining table','Air conditioner','Bath amenities','Microwave','Electric kettle','Towels','TV','Private bathroom'];
 
   var ROOMS = [
     {
-      id:'101', floor:1, name:'101호', filters:[],
-      tags:[], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:2, max:3,
-      price:'69,000', structure:'화장실 1 · 침대방 1',
+      id:'101', floor:1, name:'101호', nameEn:'Room 101', filters:[],
+      tags:[], tagsEn:[], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      price:'69,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'1층에 자리한 원룸형 8평 객실입니다. 차분한 블루그레이 벽과 밝은 원목 바닥, 창가 테이블이 놓여 있습니다.',
+      descEn:'An 8-pyeong studio on the 1st floor, with a calm blue-grey wall, bright wood flooring and a table by the window.',
       note:'',
       cover:'101-1', coverAlt:'101호 창가 테이블과 바깥을 향한 큰 창',
-      photos:['101-1','101-2','101-3','101-4','101-5','101-6'], amenities:BASE_AMEN
+      coverAltEn:'Window table and a large window facing outside in Room 101',
+      photos:['101-1','101-2','101-3','101-4','101-5','101-6'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     },
     {
-      id:'201', floor:2, name:'201호', filters:['ocean'],
-      tags:['오션뷰'], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:2, max:3,
-      price:'79,000', structure:'화장실 1 · 침대방 1',
+      id:'201', floor:2, name:'201호', nameEn:'Room 201', filters:['ocean'],
+      tags:['오션뷰'], tagsEn:['Ocean View'], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      price:'79,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'2층 오션뷰 원룸형 8평. 창가 테이블에 마주 앉으면 노을이 번지는 서쪽 바다가 창 가득 들어옵니다.',
+      descEn:'An 8-pyeong ocean-view studio on the 2nd floor. Sit facing each other at the window table and the western sea, glowing with sunset, fills the window.',
       note:'',
       cover:'201-2', coverAlt:'201호 창가 테이블 너머로 바다 위로 지는 노을',
-      photos:['201-2','201-1','201-3','201-4'], amenities:BASE_AMEN
+      coverAltEn:'Sunset over the sea seen past the window table in Room 201',
+      photos:['201-2','201-1','201-3','201-4'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     },
     {
-      id:'202', floor:2, name:'202호', filters:['ocean'],
-      tags:['오션뷰'], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:2, max:3,
-      price:'79,000', structure:'화장실 1 · 침대방 1',
+      id:'202', floor:2, name:'202호', nameEn:'Room 202', filters:['ocean'],
+      tags:['오션뷰'], tagsEn:['Ocean View'], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      price:'79,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'2층 오션뷰 원룸형 8평. 커다란 창과 테라스로 푸른 하늘과 바다가 시원하게 열립니다.',
+      descEn:'An 8-pyeong ocean-view studio on the 2nd floor. A large window and terrace open wide to the blue sky and sea.',
       note:'',
       cover:'202-1', coverAlt:'202호 큰 창 너머로 보이는 푸른 하늘과 바다',
-      photos:['202-1','202-2','202-3','202-4','202-5','202-6','202-7'], amenities:BASE_AMEN
+      coverAltEn:'Blue sky and sea beyond the large window of Room 202',
+      photos:['202-1','202-2','202-3','202-4','202-5','202-6','202-7'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     },
     {
-      id:'203', floor:2, name:'203호', filters:['ocean'],
-      tags:['오션뷰'], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:2, max:3,
-      price:'79,000', structure:'화장실 1 · 침대방 1',
+      id:'203', floor:2, name:'203호', nameEn:'Room 203', filters:['ocean'],
+      tags:['오션뷰'], tagsEn:['Ocean View'], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      price:'79,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'2층 오션뷰 원룸형 8평. 큰 창가 테이블에 마주 앉으면 야자수 너머로 바다가 보이는 조용한 객실입니다.',
+      descEn:'An 8-pyeong ocean-view studio on the 2nd floor. A quiet room where the sea shows between the palm trees as you sit at the large window table.',
       note:'',
       cover:'203-1', coverAlt:'203호 창가 테이블과 창 너머 풍경',
-      photos:['203-1','203-2','203-3','203-4','203-5','203-6'], amenities:BASE_AMEN
+      coverAltEn:'Window table and the view beyond the window in Room 203',
+      photos:['203-1','203-2','203-3','203-4','203-5','203-6'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     },
     {
-      id:'204', floor:2, name:'204호', filters:[],
-      tags:[], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:2, max:3,
-      price:'69,000', structure:'화장실 1 · 침대방 1',
+      id:'204', floor:2, name:'204호', nameEn:'Room 204', filters:[],
+      tags:[], tagsEn:[], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      price:'69,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'2층 원룸형 8평. 커튼 사이로 테라스와 하늘이 보이는 밝고 아늑한 객실입니다.',
+      descEn:'An 8-pyeong studio on the 2nd floor. A bright, cozy room with a terrace and sky visible through the curtains.',
       note:'',
       cover:'204-4', coverAlt:'204호 침대와 창가 테이블, 테라스로 이어지는 창',
-      photos:['204-4','204-1','204-2','204-3','204-6','204-5','204-7'], amenities:BASE_AMEN
+      coverAltEn:'Bed and window table in Room 204, with a window leading to the terrace',
+      photos:['204-4','204-1','204-2','204-3','204-6','204-5','204-7'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     },
     {
-      id:'205', floor:2, name:'205호', filters:[],
-      tags:[], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:2, max:3,
-      price:'69,000', structure:'화장실 1 · 침대방 1',
+      id:'205', floor:2, name:'205호', nameEn:'Room 205', filters:[],
+      tags:[], tagsEn:[], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      price:'69,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'2층 원룸형 8평. 포근한 핑크빛 벽과 원목 가구, 화장대가 놓인 아늑한 객실입니다.',
+      descEn:'An 8-pyeong studio on the 2nd floor. A cozy room with soft pink walls, wood furniture and a vanity table.',
       note:'',
       cover:'205-3', coverAlt:'205호 핑크빛 벽과 화장대, 창가 테이블',
-      photos:['205-3','205-1','205-2','205-4'], amenities:BASE_AMEN
+      coverAltEn:'Pink walls, vanity table and window table in Room 205',
+      photos:['205-3','205-1','205-2','205-4'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     },
     {
-      id:'301', floor:3, name:'301호', filters:['ocean'],
-      tags:['오션뷰'], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:2, max:3,
-      price:'79,000', structure:'화장실 1 · 침대방 1',
+      id:'301', floor:3, name:'301호', nameEn:'Room 301', filters:['ocean'],
+      tags:['오션뷰'], tagsEn:['Ocean View'], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      price:'79,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'3층 오션뷰 원룸형 8평. 야자나무와 바다가 창 가득 펼쳐지는 객실입니다.',
+      descEn:'An 8-pyeong ocean-view studio on the 3rd floor. Palm trees and the sea fill the window.',
       note:'',
       cover:'301-2', coverAlt:'301호 창가 테이블 너머로 보이는 야자나무와 바다',
-      photos:['301-2','301-1','301-3','301-10','301-4','301-5','301-6','301-7','301-11','301-8','301-9'], amenities:BASE_AMEN
+      coverAltEn:'Palm trees and the sea beyond the window table in Room 301',
+      photos:['301-2','301-1','301-3','301-10','301-4','301-5','301-6','301-7','301-11','301-8','301-9'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     },
     {
-      id:'302', floor:3, name:'302호', filters:['ocean','duplex'],
-      tags:['오션뷰','복층형'], form:'복층형', size:'14평', area:'약 46㎡ (14평)', min:4, max:5,
-      price:'129,000', structure:'화장실 1 · 침대방 1 · 거실 1',
+      id:'302', floor:3, name:'302호', nameEn:'Room 302', filters:['ocean','duplex'],
+      tags:['오션뷰','복층형'], tagsEn:['Ocean View','Duplex'], form:'복층형', formEn:'Duplex', size:'14평', sizeEn:'14 pyeong', area:'약 46㎡ (14평)', areaEn:'Approx. 46 m² (14 pyeong)', min:4, max:5,
+      price:'129,000', structure:'화장실 1 · 침대방 1 · 거실 1', structureEn:'1 bathroom · 1 bedroom · 1 living room',
       desc:'3층 오션뷰 복층형 14평. 아래층 거실·침실에서 계단으로 위층 다락까지 이어지고, 둥근 창으로 바다를 담았습니다.',
+      descEn:'A 14-pyeong ocean-view duplex on the 3rd floor. Stairs lead from the living room and bedroom downstairs to a loft upstairs, with the sea framed by a round window.',
       note:'',
       cover:'302-1', coverAlt:'302호 창가 테이블과 창 너머 바다 풍경',
-      photos:['302-1','302-3','302-4','302-2','302-6','302-7','302-8','302-9','302-10','302-11','302-5'], amenities:BASE_AMEN
+      coverAltEn:'Window table and the sea view beyond the window in Room 302',
+      photos:['302-1','302-3','302-4','302-2','302-6','302-7','302-8','302-9','302-10','302-11','302-5'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     },
     {
-      id:'303', floor:3, name:'303호', filters:['ocean','jacuzzi'],
-      tags:['오션뷰','자쿠지 · 빔프로젝터'], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:4, max:5,
-      price:'169,000', structure:'화장실 1 · 침대방 1 · 주방 1',
+      id:'303', floor:3, name:'303호', nameEn:'Room 303', filters:['ocean','jacuzzi'],
+      tags:['오션뷰','자쿠지 · 빔프로젝터'], tagsEn:['Ocean View','Jacuzzi · Projector'], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:4, max:5,
+      price:'169,000', structure:'화장실 1 · 침대방 1 · 주방 1', structureEn:'1 bathroom · 1 bedroom · 1 kitchen',
       desc:'3층 오션뷰 원룸형 8평 패밀리룸. 실내 자쿠지(온수 무료)와 빔프로젝터(넷플릭스), 주방 시설을 갖추고 있습니다.',
+      descEn:'An 8-pyeong ocean-view studio family room on the 3rd floor. It has an indoor jacuzzi (free hot water), a projector (Netflix) and kitchen facilities.',
       note:'자쿠지 온수 무료 · 빔프로젝터 설치(넷플릭스 가능) · 주방 시설(가스레인지/인덕션·싱크대)',
+      noteEn:'Free hot water in the jacuzzi · projector installed (Netflix available) · kitchen facilities (gas stove/induction hob · sink)',
       cover:'303-1', coverAlt:'303호 침대와 창가 테이블, 오션뷰 창',
+      coverAltEn:'Bed, window table and ocean-view window in Room 303',
       photos:['303-1','303-4','303-7','303-8','303-9','303-11','303-13','303-12','303-10','303-2','303-3','303-5','303-6'],
-      amenities:['가스레인지/인덕션','냉장고','드라이기','식탁','에어컨','욕실용품','욕조','전자레인지','커피포트','타월','TV','화장실']
+      amenities:['가스레인지/인덕션','냉장고','드라이기','식탁','에어컨','욕실용품','욕조','전자레인지','커피포트','타월','TV','화장실'],
+      amenitiesEn:['Gas stove/induction hob','Refrigerator','Hair dryer','Dining table','Air conditioner','Bath amenities','Bathtub','Microwave','Electric kettle','Towels','TV','Private bathroom']
     },
     {
-      id:'304', floor:3, name:'304호', filters:[],
-      tags:[], form:'원룸형', size:'8평', area:'약 26㎡ (8평)', min:2, max:3,
-      price:'59,000', structure:'화장실 1 · 침대방 1',
+      id:'304', floor:3, name:'304호', nameEn:'Room 304', filters:[],
+      tags:[], tagsEn:[], form:'원룸형', formEn:'Studio', size:'8평', sizeEn:'8 pyeong', area:'약 26㎡ (8평)', areaEn:'Approx. 26 m² (8 pyeong)', min:2, max:3,
+      price:'59,000', structure:'화장실 1 · 침대방 1', structureEn:'1 bathroom · 1 bedroom',
       desc:'3층 원룸형 8평. 차분한 블루 톤의 깔끔한 객실입니다.',
+      descEn:'An 8-pyeong studio on the 3rd floor. A clean, calm room in blue tones.',
       note:'',
       cover:'304-2', coverAlt:'304호 블루 톤 벽과 침대, TV',
-      photos:['304-2','304-1','304-3','304-4'], amenities:BASE_AMEN
+      coverAltEn:'Blue-toned wall, bed and TV in Room 304',
+      photos:['304-2','304-1','304-3','304-4'], amenities:BASE_AMEN, amenitiesEn:BASE_AMEN_EN
     }
   ];
 
@@ -909,37 +957,235 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
     2:{num:'2F', title:'2층', span:'201호 – 205호'},
     3:{num:'3F', title:'3층', span:'301호 – 304호'}
   };
+  var FLOOR_LABEL_EN = {
+    1:{num:'1F', title:'1st Floor', span:'Room 101'},
+    2:{num:'2F', title:'2nd Floor', span:'Rooms 201–205'},
+    3:{num:'3F', title:'3rd Floor', span:'Rooms 301–304'}
+  };
+
+  /* ---------- static translations (KO default in HTML, EN below) ---------- */
+  var I18N = {
+    en: {
+      skipRooms: 'Skip to rooms',
+      brandAria: 'Aewol The Pension — back to top',
+      brandKo: 'Aewol The Pension',
+      brandEn: 'JEJU · AEWOL',
+      navAria: 'Main menu',
+      navWinter: 'Winter in Aewol',
+      navRooms: 'Rooms',
+      navReviews: 'Reviews',
+      navGuide: 'Stay Guide',
+      navLocation: 'Location',
+      igAria: 'Aewol The Pension on Instagram @aw_the_pension',
+      heroAria: 'Aewol The Pension',
+      heroAlt: 'Sunset over the sea seen past the window table in Room 201',
+      heroKicker: 'Aewol, Jeju · 3–5 min walk to Sin-eom Coastal Road',
+      heroH1: 'A home where the sea<br>comes in through the window',
+      heroLead: 'Ten guest rooms found along Aewol’s coastal road. In winter, Aewol turns quiet and the sea feels even closer.',
+      bookOnda: 'Book Now (ONDA)',
+      heroCall: 'Call <span class="num">+82 10-4869-5777</span>',
+      factsAria: 'At a glance',
+      fact1t: 'Lawn Garden',
+      fact1s: 'A cozy front yard in a quiet village',
+      fact2s: 'Check-in / Check-out',
+      fact3t: '3–5<small>min</small>',
+      fact3s: 'walk to Aewol Coastal Road',
+      fact4t: '₩25,000',
+      fact4s: 'Outdoor BBQ area · charcoal & grill set',
+      winterH2: 'Winter in Aewol,<br>a quieter way to stay',
+      winterP: 'Off-season Aewol is peaceful. Soaking in a hot jacuzzi while watching the winter sea outside the window, or watching a movie in your room, is all you need for the night.',
+      featAlt: 'Room 303 bathroom: an indoor jacuzzi beneath a wood-finished skylight',
+      featPlate: 'Room <span class="num">303</span>',
+      featH3: 'Soak in a hot jacuzzi,<br>then watch a movie in your room',
+      featP: 'Room 303 is a third-floor ocean-view family room. Its wood-lined indoor jacuzzi sits under a skylight and comes with free hot water, and a wall-mounted projector lets you watch Netflix. It sleeps 4 (up to 5), ideal for family trips.',
+      featC1: 'Indoor jacuzzi · free hot water',
+      featC2: 'Projector · Netflix',
+      featC3: 'Kitchenette (induction hob · sink)',
+      featC4: 'Ocean view · approx. 26 m² (8 pyeong)',
+      featPrice: 'from <span class="num">₩169,000</span> <small>/ night</small>',
+      featBtn: 'View Room 303',
+      note1h: 'Room 302 · Ocean-View Duplex',
+      note1p: 'A 14-pyeong duplex with a living room and bedroom downstairs and a loft upstairs, joined by stairs. A round window frames the ocean; sleeps 4 (up to 5).',
+      note1price: 'from <span class="num">₩129,000</span> <small>/ night</small>',
+      note1btn: 'View details',
+      note2h: 'Ocean View in the ₩70,000s · Rooms 201, 202, 203 & 301',
+      note2p: '8-pyeong ocean-view studios on the 2nd and 3rd floors. Sit at the window table and the sea and sunset fill the window.',
+      note2price: 'from <span class="num">₩79,000</span> <small>/ night</small>',
+      note2btn: 'View Room 201',
+      note3h: '₩50,000s–₩60,000s · Rooms 304, 101, 204 & 205',
+      note3p: '8-pyeong studio rooms for a light stay. Room 304 is on the 3rd floor, Room 101 on the 1st, and Rooms 204 and 205 on the 2nd.',
+      note3price: 'from <span class="num">₩59,000</span> <small>/ night</small>',
+      note3btn: 'View Room 304',
+      roomsH2: 'Ten Rooms',
+      roomsP: 'Room 101 on the 1st floor, Rooms 201–205 on the 2nd, and Rooms 301–304 on the 3rd. Even among 8-pyeong studios, each floor and window has its own view. Filter by what you are looking for.',
+      filtersAria: 'Room filters',
+      chipAll: 'All <span class="n">10</span>',
+      chipOcean: 'Ocean View <span class="n">6</span>',
+      chipSpecial: 'Duplex · Jacuzzi <span class="n">2</span>',
+      roomsNote: 'Rates shown are the lowest per night and vary by date, season and occupancy. Check live rates and availability on the <a href="https://booking.pension.onda.me/122128/search">ONDA live booking page</a>.',
+      revH2: 'Guest Reviews &<br>Blog Posts',
+      revP: 'Notes left by guests who have actually stayed. Clean bedding and great-value ocean views come up again and again.',
+      starsAria: 'Rated 4.9 out of 5',
+      ratingTitle: 'Google Maps rating · <span class="num">13</span> reviews',
+      ratingSub: 'Recent guest reviews most often mention <strong>clean bedding</strong> and <strong>comfortable mattresses</strong>.',
+      revBtnNaver: 'More reviews on Naver Place',
+      revBtnGoogle: 'View on Google Maps',
+      revSrc: 'Naver Blog',
+      revMeta1: '<span class="num">2026.11.17</span> · Stayed in Room 302 (Duplex)',
+      revTitle1: 'Great-value stay near Jeju Airport! An honest review of the Room 302 duplex at Aewol The Pension',
+      revQuote1: 'A duplex room that works well for three guests. Self check-in was easy and the bathroom was spotless, with no water marks. Six towels, disposable shower mitts and an in-room water purifier made it great value.',
+      revTags1: '<li>Room 302 duplex</li><li>Self check-in</li><li>Clean bathroom</li><li>Water purifier · plenty of towels</li>',
+      revLink: 'Read blog post',
+      revMeta2: '<span class="num">2024.12.22</span> · Stayed in Room 201',
+      revTitle2: '[Aewol Pension] A great-value healing stay at Aewol The Pension',
+      revQuote2: 'Guests describe it as a clean, no-frills stay. Crisp white bedding, warm ondol floor heating, an in-room water purifier, microwave and wine opener, and easy contactless self check-in.',
+      revTags2: '<li>White bedding</li><li>Ondol heating</li><li>Water purifier · microwave</li><li>Contactless self check-in</li>',
+      revMeta3: '<span class="num">2024.06.08</span> · Stayed in Room 201',
+      revTitle3: 'Aewol The Pension on Jeju: great-value ocean-view Room 201',
+      revQuote3: 'Guests loved the fresh bedding, dust-free room and the sea view between the palm trees. With a convenience store five minutes’ walk away, an in-room water purifier and plenty of towels, they found it excellent value.',
+      revTags3: '<li>Fresh bedding</li><li>Sea view between palms</li><li>5-min walk to convenience store</li><li>Great value</li>',
+      revMore: 'View all Naver Blog reviews',
+      revNote: 'Google Maps rating as of December 2026. Naver Blog reviews reflect each author’s own experience.',
+      guideH2: 'Good to Know<br>During Your Stay',
+      guideP: 'Please read once before booking. The notes below summarize the house rules.',
+      g1t: 'Check-in · Check-out',
+      g1d: 'Check-in 16:00 · Check-out 11:00<small>Rooms are cleaned between 11:00 and 16:00. Please keep to these times.</small>',
+      g2t: 'Extra Guests',
+      g2d: '₩20,000 per extra guest beyond the standard occupancy (any age)<small>If you need more than the maximum occupancy, please call before booking. Unregistered guests may not enter the room.</small>',
+      g3t: 'Outdoor BBQ Area',
+      g3d: 'Charcoal + grill set ₩25,000 (pay on site)<small>17:00–21:00 · first three groups only</small>',
+      g4t: 'Parking',
+      g4d: 'Free on-site parking',
+      g5t: 'Smoking',
+      g5d: 'No smoking in any room',
+      g6t: 'Cooking',
+      g6d: 'Please cook only in the designated outdoor area and BBQ area<small>For use of the Room 303 kitchenette (induction hob · sink), please call to confirm before booking.</small>',
+      g7t: 'Pets',
+      g7d: 'No pets allowed in any room',
+      g8t: 'Booking',
+      g8d: '<a href="https://booking.pension.onda.me/122128/search">ONDA live booking</a><small>Please check the cancellation policy before booking. Choose your dates and room on the ONDA live booking page.</small>',
+      locH2: 'A quiet hilltop house<br>overlooking the sea',
+      locP: 'Tucked one lane back from Aewol’s coastal road, on a hill along Sin-eoman 3-gil. Nights are quiet with no traffic noise; walk down the hill and you reach the coastal road, Sin-eom Port and a GS25 convenience store in 3–5 minutes.',
+      mapHint: 'If the map doesn’t load,<br>tap ‘View on Google Maps’ below',
+      mapTitle: 'Map showing Aewol The Pension',
+      naverMapBtn: 'View on Naver Map',
+      linkGoogle: 'View on Google Maps',
+      linkNaver: 'View on Naver Place',
+      addr: '136-14 Sin-eoman 3-gil, Aewol-eup,<br>Jeju-si, Jeju-do, Republic of Korea',
+      locNote: 'Set on an inner hill (<strong>Sin-eoman 3-gil</strong>), not right on the coastal road, so nights stay quiet with the sea visible from the window. Cafés and restaurants line the coastal road below, and nearby hotel EV charging stations make it convenient for electric-car trips.',
+      nearbyAria: 'Distances nearby',
+      nb1: '<span>Aewol Coastal Road</span><em>3–5 min walk</em>',
+      nb2: '<span>Sin-eom Port walkway</span><em>3–5 min walk</em>',
+      nb3: '<span>GS25 convenience store</span><em>3–5 min walk</em>',
+      nb4: '<span>Gwakji Beach</span><em>13 min drive · 6.0 km</em>',
+      nb5: '<span>Handam Beach &amp; Handam Coastal Trail</span><em>11 min drive · 5.5 km</em>',
+      nb6: '<span>Jeju International Airport</span><em>31 min drive · 16.3 km</em>',
+      contactAria: 'Contact',
+      c1: '<b>Phone</b><span>+82 10-4869-5777</span>',
+      c2: '<b>Email</b><span>awthepension@naver.com</span>',
+      c3: '<b>Instagram</b><span>@aw_the_pension</span>',
+      c4: '<b>Live booking</b><span>Open the ONDA live booking page</span>',
+      footBrand: 'Aewol The Pension',
+      footAddr: '136-14 Sin-eoman 3-gil, Aewol-eup, Jeju-si, Jeju-do, Republic of Korea',
+      footBook: 'ONDA live booking',
+      footPhone: '+82 10-4869-5777',
+      biz: 'Aewol The Pension, Jeju · CEO Bae In-sun · Business Registration No. 306-08-92326 · Check-in 16:00 / Check-out 11:00 · Bookings +82 10-5578-5540',
+      dockAria: 'Booking and contact',
+      callUs: 'Call Us',
+      sheetTitle: 'Room',
+      closeAria: 'Close',
+      galleryAria: 'Room photos',
+      prevAria: 'Previous photo',
+      nextAria: 'Next photo',
+      specForm: 'Room Type',
+      specArea: 'Size',
+      specCap: 'Occupancy',
+      specStruct: 'Layout',
+      amenH: 'Amenities',
+      priceLabel: 'Standard rate (per night)',
+      priceFrom: '',
+      priceUnit: '',
+      pricePerNight: '/ night',
+      fine: 'Rates may vary by date, season and occupancy. Check live rates and availability on the ONDA live booking page.'
+    }
+  };
+  var koHtml = {};
+  var koAttrs = [];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+    var k = el.getAttribute('data-i18n');
+    if (!(k in koHtml)) koHtml[k] = el.innerHTML;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-attr]'), function(el){
+    var pairs = el.getAttribute('data-i18n-attr').split(';');
+    var saved = {};
+    pairs.forEach(function(pair){
+      var bits = pair.split(':');
+      saved[bits[0]] = el.getAttribute(bits[0]) || '';
+    });
+    koAttrs.push({el:el, pairs:pairs, saved:saved});
+  });
+  function applyStatic(){
+    var en = lang === 'en' ? I18N.en : null;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+      var k = el.getAttribute('data-i18n');
+      var v = en ? (en[k] !== undefined ? en[k] : koHtml[k]) : koHtml[k];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    koAttrs.forEach(function(rec){
+      rec.pairs.forEach(function(pair){
+        var bits = pair.split(':');
+        var attr = bits[0], key = bits[1];
+        var v = en ? (en[key] !== undefined ? en[key] : rec.saved[attr]) : rec.saved[attr];
+        rec.el.setAttribute(attr, v);
+      });
+    });
+  }
 
   function byId(id){ return ROOMS.filter(function(r){ return r.id === id; })[0]; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
   /* ---------- render floors & room cards ---------- */
   var floorsEl = document.getElementById('floors');
-  var html = '';
-  [1,2,3].forEach(function(f){
-    var fl = FLOOR_LABEL[f];
-    var rooms = ROOMS.filter(function(r){ return r.floor === f; });
-    html += '<div class="floor" data-floor="' + f + '">';
-    html += '<div class="floor-head"><span class="floor-num">' + fl.num + '</span><h3>' + fl.title + '<span>' + fl.span + '</span></h3></div>';
-    html += '<div class="room-grid">';
-    rooms.forEach(function(r){
-      var tags = r.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('');
-      html += '<article class="room" data-id="' + r.id + '" data-filters="' + r.filters.join(' ') + '">';
-      html +=   '<div class="room-media">';
-      html +=     '<img src="photos/' + r.cover + '.webp" alt="' + esc(r.coverAlt) + '" loading="lazy" decoding="async">';
-      html +=     '<span class="room-tags">' + tags + '</span>';
-      html +=   '</div>';
-      html +=   '<div class="room-body">';
-      html +=     '<div class="room-head"><h4>' + esc(r.name) + '</h4><span class="room-price"><span class="num">' + r.price + '</span>원~</span></div>';
-      html +=     '<p class="room-spec">' + esc(r.form) + ' · ' + esc(r.size) + ' · 기준 ' + r.min + '인 / 최대 ' + r.max + '인</p>';
-      html +=     '<p class="room-more">자세히 보기 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>';
-      html +=   '</div>';
-      html +=   '<button class="room-hit" type="button" data-open="' + r.id + '" aria-label="' + esc(r.name) + ' 자세히 보기"></button>';
-      html += '</article>';
+  var activeFilter = 'all';
+  function renderRooms(){
+    var en = lang === 'en';
+    var labels = en ? FLOOR_LABEL_EN : FLOOR_LABEL;
+    var html = '';
+    [1,2,3].forEach(function(f){
+      var fl = labels[f];
+      var rooms = ROOMS.filter(function(r){ return r.floor === f; });
+      html += '<div class="floor" data-floor="' + f + '">';
+      html += '<div class="floor-head"><span class="floor-num">' + fl.num + '</span><h3>' + fl.title + '<span>' + fl.span + '</span></h3></div>';
+      html += '<div class="room-grid">';
+      rooms.forEach(function(r){
+        var tagsArr = en ? r.tagsEn : r.tags;
+        var tags = tagsArr.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+        var name = en ? r.nameEn : r.name;
+        var priceHtml = en ? ('from <span class="num">₩' + r.price + '</span>') : ('<span class="num">' + r.price + '</span>원~');
+        var spec = en
+          ? (esc(r.formEn) + ' · ' + esc(r.sizeEn) + ' · ' + r.min + ' guests (max ' + r.max + ')')
+          : (esc(r.form) + ' · ' + esc(r.size) + ' · 기준 ' + r.min + '인 / 최대 ' + r.max + '인');
+        var more = en ? 'View details' : '자세히 보기';
+        var hitAria = en ? ('View details for ' + r.nameEn) : (r.name + ' 자세히 보기');
+        var alt = en ? r.coverAltEn : r.coverAlt;
+        html += '<article class="room" data-id="' + r.id + '" data-filters="' + r.filters.join(' ') + '">';
+        html +=   '<div class="room-media">';
+        html +=     '<img src="photos/' + r.cover + '.webp" alt="' + esc(alt) + '" loading="lazy" decoding="async">';
+        html +=     '<span class="room-tags">' + tags + '</span>';
+        html +=   '</div>';
+        html +=   '<div class="room-body">';
+        html +=     '<div class="room-head"><h4>' + esc(name) + '</h4><span class="room-price">' + priceHtml + '</span></div>';
+        html +=     '<p class="room-spec">' + spec + '</p>';
+        html +=     '<p class="room-more">' + more + ' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>';
+        html +=   '</div>';
+        html +=   '<button class="room-hit" type="button" data-open="' + r.id + '" aria-label="' + esc(hitAria) + '"></button>';
+        html += '</article>';
+      });
+      html += '</div></div>';
     });
-    html += '</div></div>';
-  });
-  floorsEl.innerHTML = html;
+    floorsEl.innerHTML = html;
+    applyFilter(activeFilter);
+  }
 
   /* ---------- filters ---------- */
   var chipEls = Array.prototype.slice.call(document.querySelectorAll('.chip'));
@@ -949,6 +1195,7 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
     return r.filters.indexOf(f) !== -1;
   }
   function applyFilter(f){
+    activeFilter = f;
     chipEls.forEach(function(c){
       var on = c.getAttribute('data-filter') === f;
       c.classList.toggle('is-on', on);
@@ -988,32 +1235,48 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
   var lastOpener = null;
   var current = null;
 
+  function priceText(r){
+    return lang === 'en'
+      ? ('from <span class="num">₩' + r.price + '</span> <small>/ night</small>')
+      : ('<span class="num">' + r.price + '</span>원~ <small>/ 1 박</small>');
+  }
   function fillSheet(r){
-    document.getElementById('sheet-title').textContent = r.name;
-    var subParts = r.tags.slice();
-    subParts.push(r.tags.indexOf(r.form) !== -1 ? r.size : r.form + ' ' + r.size);
+    var en = lang === 'en';
+    document.getElementById('sheet-title').textContent = en ? r.nameEn : r.name;
+    var subParts;
+    if (en) {
+      subParts = r.tagsEn.slice();
+      subParts.push(r.formEn + ' · ' + r.sizeEn);
+    } else {
+      subParts = r.tags.slice();
+      subParts.push(r.tags.indexOf(r.form) !== -1 ? r.size : r.form + ' ' + r.size);
+    }
     document.getElementById('sheet-sub').textContent = subParts.join(' · ');
 
-    var tagHtml = r.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+    var tagArr = en ? r.tagsEn : r.tags;
+    var tagHtml = tagArr.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('');
     document.getElementById('sheet-tags').innerHTML = tagHtml;
     document.getElementById('sheet-tags').hidden = !tagHtml;
 
-    document.getElementById('sheet-desc').textContent = r.desc;
-    document.getElementById('spec-form').textContent = r.form + ' · ' + r.size;
-    document.getElementById('spec-area').textContent = r.area;
-    document.getElementById('spec-cap').textContent = '기준 ' + r.min + '인 / 최대 ' + r.max + '인';
-    document.getElementById('spec-struct').textContent = r.structure;
-    document.getElementById('spec-price').textContent = r.price;
+    document.getElementById('sheet-desc').textContent = en ? r.descEn : r.desc;
+    document.getElementById('spec-form').textContent = en ? (r.formEn + ' · ' + r.sizeEn) : (r.form + ' · ' + r.size);
+    document.getElementById('spec-area').textContent = en ? r.areaEn : r.area;
+    document.getElementById('spec-cap').textContent = en ? (r.min + ' guests (max ' + r.max + ')') : ('기준 ' + r.min + '인 / 최대 ' + r.max + '인');
+    document.getElementById('spec-struct').textContent = en ? r.structureEn : r.structure;
+    document.getElementById('spec-price-wrap').innerHTML = priceText(r);
 
-    var amenHtml = r.amenities.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('');
+    var amenArr = en ? r.amenitiesEn : r.amenities;
+    var amenHtml = amenArr.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('');
     document.getElementById('sheet-amen').innerHTML = amenHtml;
 
     var noteEl = document.getElementById('sheet-note');
-    if (r.note) { noteEl.textContent = r.note; noteEl.hidden = false; } else { noteEl.hidden = true; }
+    var noteText = en ? r.noteEn : r.note;
+    if (noteText) { noteEl.textContent = noteText; noteEl.hidden = false; } else { noteEl.hidden = true; }
 
     var g = '';
     r.photos.forEach(function(p, i){
-      g += '<img src="photos/' + p + '.webp" alt="' + esc(r.name) + ' 객실 사진 ' + (i+1) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">';
+      var photoAlt = en ? (r.nameEn + ' photo ' + (i+1)) : (r.name + ' 객실 사진 ' + (i+1));
+      g += '<img src="photos/' + p + '.webp" alt="' + esc(photoAlt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">';
     });
     gallery.innerHTML = g;
     gallery.scrollLeft = 0;
@@ -1089,6 +1352,56 @@ section{scroll-margin-top:calc(var(--top-h) + 8px)}
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+
+  /* ---------- language toggle (KO | EN) ---------- */
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+  function updateLangButtons(){
+    langBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    });
+  }
+  function applyLang(next){
+    lang = next === 'en' ? 'en' : 'ko';
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'Aewol The Pension | Ocean-View Stay in Aewol, Jeju' : koTitle;
+    applyStatic();
+    updateLangButtons();
+    renderRooms();
+    if (current) fillSheet(current);
+  }
+  function readInitialLang(){
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q) {
+        q = q.toLowerCase();
+        if (q === 'en' || q === 'ko') return q;
+      }
+    } catch(e){}
+    try {
+      var s = localStorage.getItem(LANG_KEY);
+      if (s === 'en' || s === 'ko') return s;
+    } catch(e){}
+    return 'ko';
+  }
+  function saveLang(next){
+    try { localStorage.setItem(LANG_KEY, next); } catch(e){}
+    try {
+      var url = new URL(window.location.href);
+      if (next === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      window.history.replaceState(null, '', url.toString());
+    } catch(e){}
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var next = b.getAttribute('data-set-lang');
+      if (next === lang) return;
+      applyLang(next);
+      saveLang(next);
+    });
+  });
+
+  applyLang(readInitialLang());
 
   window.addEventListener('resize', function(){ if (current) updateGallery(); });
 })();
