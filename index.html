@@ -317,6 +317,8 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
 .guide-grid dd{margin:0;font-size:.96rem;line-height:1.62;color:#F4EEE0}
 .guide-grid dd small{display:block;margin-top:5px;font-size:.82rem;line-height:1.55;color:#AFC4C1}
 .guide-grid a{color:#F4EEE0;text-underline-offset:4px}
+.guide-more-wrap{margin-top:clamp(24px,3.6vw,36px)}
+.guide-more{font-size:.97rem}
 
 /* ---------- location ---------- */
 .location{padding:clamp(58px,9vw,110px) 0;background:var(--plaster)}
@@ -701,6 +703,9 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
           <dd data-i18n="g8d"><a href="https://booking.pension.onda.me/122128/search">온다 실시간 예약</a><small>예약 전 취소 수수료를 꼭 확인해 주세요. 온다 실시간 예약에서 날짜와 객실을 골라 예약할 수 있습니다.</small></dd>
         </div>
       </dl>
+      <div class="guide-more-wrap">
+        <a class="btn btn-sun guide-more" href="guide.html" data-i18n="guideMore">객실 이용 안내 자세히 보기 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
@@ -766,6 +771,7 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
         <a href="tel:+821048695777" data-i18n="footPhone">010-4869-5777</a>
         <a href="https://www.instagram.com/aw_the_pension/">@aw_the_pension</a>
         <a href="food.html" data-i18n="footFood">인근 맛집</a>
+        <a href="guide.html" data-i18n="footGuide">객실 안내</a>
       </div>
     </div>
     <p class="biz" data-i18n="biz">제주 애월더펜션 · 대표 배인순 · 사업자등록번호 306-08-92326 · 체크인 16:00 / 체크아웃 11:00 · 예약 문의 010-5578-5540</p>
@@ -1057,6 +1063,7 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
       revNote: 'Google Maps rating as of December 2026. Naver Blog reviews reflect each author’s own experience.',
       guideH2: 'Good to Know<br>During Your Stay',
       guideP: 'Please read once before booking. The notes below summarize the house rules.',
+      guideMore: 'See the full guest guide <span aria-hidden="true">→</span>',
       g1t: 'Check-in · Check-out',
       g1d: 'Check-in 16:00 · Check-out 11:00<small>Rooms are cleaned between 11:00 and 16:00. Please keep to these times.</small>',
       g2t: 'Extra Guests',
@@ -1092,6 +1099,7 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
       contactAria: 'Contact',
       locFoodBtn: 'See the nearby restaurant guide <span aria-hidden="true">→</span>',
       footFood: 'Nearby Restaurants',
+      footGuide: 'Guest Guide',
       c1: '<b>Phone</b><span>+82 10-4869-5777</span>',
       c3: '<b>Instagram</b><span>@aw_the_pension</span>',
       c4: '<b>Live booking</b><span>Open the ONDA live booking page</span>',
@@ -1381,8 +1389,9 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
     if (current) fillSheet(current);
   }
   function syncFoodLinks(){
-    Array.prototype.forEach.call(document.querySelectorAll('a[href^="food.html"]'), function(a){
-      a.setAttribute('href', lang === 'en' ? 'food.html?lang=en' : 'food.html');
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="food.html"], a[href^="guide.html"]'), function(a){
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', lang === 'en' ? base + '?lang=en' : base);
     });
   }
   function readInitialLang(){

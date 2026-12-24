@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E3440">
+<title>객실 이용 안내 | 애월더펜션</title>
+<meta name="description" content="애월더펜션 객실 이용 안내 — 빠른 문의, 와이파이, 수건 교체, 온수, 음식물 쓰레기, 방충망, 정숙 시간, 반려동물 안내를 한눈에.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8F%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/PretendardVariable.woff2') format('woff2-variations');font-weight:45 920;font-display:swap}
+@font-face{font-family:'Hahmlet';src:url('fonts/Hahmlet-Variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('fonts/BarlowCondensed-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+
+:root{
+  color-scheme: light dark;
+  --plaster:#F4EDE0;
+  --plaster-2:#EBE1CE;
+  --paper:#FBF7EF;
+  --ink:#1B2B2E;
+  --ink-soft:#566464;
+  --line:rgba(27,43,46,.14);
+  --line-strong:rgba(27,43,46,.30);
+  --sea:#1A4E5C;
+  --sea-deep:#0E3440;
+  --sea-mist:#D7E6E6;
+  --sun:#B54E1B;
+  --on-sun:#FFF8EC;
+  --sun-bright:#D8642C;
+  --sun-soft:#F3D8C4;
+  --night:#10181A;
+  --shadow:0 16px 40px rgba(14,52,64,.12);
+  --card-shadow:0 8px 20px rgba(14,52,64,.07);
+  --top-h:64px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --plaster:#10181A;
+    --plaster-2:#162326;
+    --paper:#182528;
+    --ink:#F2E9D8;
+    --ink-soft:#A9B7B4;
+    --line:rgba(242,233,216,.16);
+    --line-strong:rgba(242,233,216,.34);
+    --sea:#8FC7CE;
+    --sea-deep:#0A1315;
+    --sea-mist:#1C3236;
+    --sun:#F08A52;
+    --on-sun:#10181A;
+    --sun-bright:#F08040;
+    --sun-soft:#3A271B;
+    --shadow:0 16px 40px rgba(0,0,0,.5);
+    --card-shadow:0 10px 26px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--plaster);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.64;
+  word-break:keep-all;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+[hidden]{display:none!important}
+:where(a,button,[tabindex]):focus-visible{outline:3px solid var(--sun-bright);outline-offset:3px}
+.num{font-family:"Barlow Condensed","Pretendard",sans-serif;font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(18px,4.5vw,44px)}
+
+/* ---------- top bar ---------- */
+.top{
+  position:sticky;top:0;z-index:50;height:var(--top-h);
+  display:flex;align-items:center;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:var(--ink);border-bottom:1px solid var(--line);
+}
+.top-in{width:100%;max-width:1160px;margin:0 auto;padding-inline:clamp(16px,4.5vw,44px);display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+.brand-ko{font-family:Hahmlet,serif;font-weight:700;font-size:1.28rem;letter-spacing:.02em}
+.brand-en{font-family:"Barlow Condensed",sans-serif;font-size:.82rem;letter-spacing:.16em;opacity:.78}
+.back{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);
+  text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;
+}
+.back:hover{background:var(--plaster-2)}
+.lang{display:flex;align-items:center;font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:.98rem;font-weight:600;letter-spacing:.07em;flex:none;margin-left:-8px}
+.lang button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:inherit;font:inherit;letter-spacing:inherit;min-height:44px;padding:0 7px;cursor:pointer;opacity:.62}
+.lang button[aria-pressed="true"]{opacity:1;font-weight:700;border-bottom-color:currentColor}
+.lang button:hover{opacity:1}
+.lang .lang-sep{opacity:.35;font-size:.86em;line-height:1;transform:translateY(-1px)}
+@media (max-width:520px){ .brand-en{display:none} .brand-ko{font-size:1.2rem} :root{--top-h:56px} .top-in{gap:10px} .back{padding:0 12px;font-size:.88rem} .lang{margin-left:-4px} .lang button{padding:0 6px} html[lang="en"] .brand-ko{font-size:1.04rem;letter-spacing:0} }
+
+/* ---------- compact page head ---------- */
+.head{padding:clamp(14px,2.4vw,30px) 0 clamp(8px,1.2vw,14px);background:var(--plaster)}
+.head-in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 32px}
+.eyebrow{margin:0 0 4px;font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.2em;color:var(--sun);line-height:1.2}
+.head h1{
+  font-family:Hahmlet,serif;font-weight:700;margin:0;
+  font-size:clamp(1.55rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.02em;
+}
+.head .lead{margin:0;max-width:34em;color:var(--ink-soft);font-size:clamp(.88rem,1.2vw,.98rem);line-height:1.6}
+html[lang="en"] .eyebrow{letter-spacing:.16em}
+html[lang="en"] .head h1{letter-spacing:-.015em;line-height:1.08}
+
+/* ---------- key summary (4 cards, above the fold) ---------- */
+.summary{padding:clamp(10px,1.6vw,16px) 0 clamp(16px,2.4vw,26px);background:var(--plaster)}
+.sum-label{
+  display:flex;align-items:center;gap:8px;margin:0 0 9px;
+  font-size:.84rem;font-weight:700;letter-spacing:.04em;color:var(--ink-soft);
+}
+.sum-label::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--sun-bright);flex:none}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sum{
+  display:flex;flex-direction:column;gap:1px;min-width:0;
+  padding:11px 13px 11px;border-radius:16px;
+  background:var(--paper);border:1px solid var(--line);box-shadow:var(--card-shadow);
+  color:var(--ink);text-decoration:none;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+@media (hover:hover){ .sum:hover{transform:translateY(-2px);border-color:var(--line-strong)} }
+.sum-top{display:flex;align-items:center;gap:7px;min-width:0}
+.sum-ico{
+  flex:none;width:29px;height:29px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--sea-mist);font-size:1rem;line-height:1;
+}
+.sum-k{font-size:.82rem;font-weight:700;letter-spacing:.01em;color:var(--ink-soft);line-height:1.3}
+.sum-v{font-family:Pretendard,-apple-system,sans-serif;font-weight:800;font-size:1.06rem;line-height:1.35;letter-spacing:-.015em;margin-top:4px}
+.sum-sub{font-size:.81rem;line-height:1.45;color:var(--ink-soft)}
+.sum-call,.sum-waste{grid-column:1/-1}
+.sum-call{background:linear-gradient(135deg,var(--sea-deep) 0%,#17495A 100%);border-color:var(--sea-deep);color:#FFF8EC;box-shadow:0 12px 26px rgba(14,52,64,.26)}
+.sum-call:hover{border-color:var(--sea-deep)}
+.sum-call .sum-ico{background:rgba(255,248,236,.16)}
+.sum-call .sum-k{color:#F1D3B6}
+.sum-call .sum-v{font-family:"Barlow Condensed","Pretendard",sans-serif;font-weight:600;font-size:clamp(1.62rem,2.2vw,1.9rem);line-height:1.1;letter-spacing:.02em;margin-top:2px}
+.sum-call .sum-sub{color:#BFD0CE}
+.sum-cta{
+  margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px 4px 7px;border-radius:999px;background:#FFF8EC;color:#0E3440;
+  font-size:.76rem;font-weight:800;line-height:1.2;white-space:nowrap;
+}
+.sum-cta svg{flex:none}
+.sum-waste .sum-v{color:var(--sun)}
+@media (max-width:400px){ .sum{padding:10px 11px} .sum-k{font-size:.78rem} .sum-v{font-size:1rem} .sum-cta{font-size:.72rem;padding:3px 8px 3px 6px} }
+@media (min-width:900px){
+  .summary-grid{grid-template-columns:1.22fr 1fr 1fr 1fr;gap:13px}
+  .sum{padding:14px 16px 14px}
+  .sum-call,.sum-waste{grid-column:auto}
+  .sum-k{font-size:.84rem}
+}
+
+/* ---------- short icon-card sections ---------- */
+.sections{padding:clamp(4px,0.8vw,10px) 0 clamp(30px,5vw,56px);background:var(--plaster)}
+.sec{padding:clamp(20px,3.2vw,34px) 0 0}
+.sec-head{
+  display:flex;align-items:baseline;gap:10px;
+  padding-top:14px;border-top:2px solid var(--ink);margin-bottom:12px;
+}
+.sec-n{font-size:1.35rem;line-height:1;color:var(--sun);flex:none}
+.sec-head h2{
+  font-family:Hahmlet,serif;font-weight:700;margin:0;
+  font-size:clamp(1.22rem,2.2vw,1.5rem);line-height:1.3;letter-spacing:-.01em;
+}
+.cards{display:grid;grid-template-columns:1fr;gap:9px}
+@media (min-width:600px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px} }
+@media (min-width:900px){ .cards{gap:13px} }
+.card{
+  display:flex;align-items:flex-start;gap:12px;min-width:0;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:12px 15px 13px;box-shadow:0 4px 14px rgba(14,52,64,.045);
+}
+.card-ico{
+  flex:none;width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--sea-mist);font-size:1.18rem;line-height:1;
+}
+.card-body{min-width:0;padding-top:1px}
+.card h3{font-family:Pretendard,-apple-system,sans-serif;font-size:.99rem;font-weight:800;letter-spacing:-.01em;margin:0 0 2px;line-height:1.4}
+.card p{margin:0;font-size:.92rem;line-height:1.58;color:var(--ink-soft)}
+.card p strong{color:var(--sun);font-weight:800}
+.card p small{display:block;margin-top:3px;font-size:.82rem;line-height:1.5;color:var(--ink-soft);opacity:.92}
+@media (max-width:420px){ .card{padding:11px 12px} .card-ico{width:34px;height:34px;font-size:1.05rem;border-radius:10px} .card h3{font-size:.95rem} .card p{font-size:.89rem} }
+
+/* ---------- help band (the sea) ---------- */
+.help{background:var(--sea-deep);color:#F4EEE0;border-top:1px solid var(--line);padding:clamp(34px,5.5vw,62px) 0 calc(clamp(34px,5.5vw,62px) + env(safe-area-inset-bottom))}
+.help-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px}
+.help-k{margin:0 0 4px;font-size:.82rem;font-weight:600;letter-spacing:.06em;color:#F1D3B6}
+.help h2{font-family:Hahmlet,serif;font-weight:700;margin:0;font-size:clamp(1.45rem,2.8vw,2.05rem);line-height:1.25;letter-spacing:-.015em;color:#F8F2E6}
+.help-tels{display:flex;flex-direction:column;gap:9px;flex:1 1 100%}
+@media (min-width:620px){ .help-tels{flex:0 0 auto;flex-direction:row;align-items:center} }
+.help-tel{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:54px;padding:0 22px;border-radius:999px;
+  background:#FFF8EC;color:#1B2B2E;text-decoration:none;white-space:nowrap;
+  box-shadow:0 10px 24px rgba(0,0,0,.24);
+  transition:transform .15s ease,box-shadow .2s ease,background .2s ease;
+}
+.help-tel:active{transform:scale(.98)}
+.help-tel:hover{background:#FFFFFF}
+.help-tel svg{flex:none;color:var(--sun)}
+.help-tel .num{font-size:1.38rem;line-height:1;letter-spacing:.02em}
+@media (max-width:620px){ .help-tel{width:100%} }
+.help-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 26px;
+  margin-top:clamp(20px,3.2vw,30px);padding-top:18px;border-top:1px solid rgba(244,238,224,.22);
+}
+.help-food{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 22px;border-radius:999px;
+  border:1.5px solid rgba(244,238,224,.55);color:#F4EEE0;text-decoration:none;
+  font-size:.97rem;font-weight:700;white-space:nowrap;
+  transition:background .2s ease,transform .15s ease;
+}
+.help-food:hover{background:rgba(244,238,224,.10)}
+.help-food:active{transform:scale(.98)}
+.warm{margin:0;font-size:.9rem;line-height:1.6;color:#F1D3B6;max-width:34em}
+@media (max-width:620px){ .help-food{width:100%} .warm{font-size:.86rem} }
+
+/* ---------- footer ---------- */
+.foot{background:#1D2427;color:#EDE6D8;padding:32px 0 calc(32px + env(safe-area-inset-bottom))}
+.foot a{color:#EDE6D8;text-underline-offset:4px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;padding-bottom:16px;border-bottom:1px solid rgba(237,230,216,.18)}
+.foot-brand{font-family:Hahmlet,serif;font-size:1.35rem;font-weight:700;margin:0 0 4px}
+.foot-top p{margin:0;font-size:.86rem;color:#C6CECB}
+.foot-meta{margin-top:3px!important;font-size:.8rem!important;color:#9BA7A5!important}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-size:.9rem}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+.foot-note{margin:12px 0 0;font-size:.76rem;line-height:1.7;color:#9BA7A5}
+</style>
+</head>
+<body>
+
+<!-- 애월더펜션 객실 이용 안내 · KO | EN (2026-12-24) -->
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" data-home aria-label="애월더펜션" data-i18n-attr="aria-label:brandAria">
+      <span class="brand-ko" data-i18n="brandKo">애월더펜션</span>
+      <span class="brand-en" data-i18n="brandEn">AEWOL THE PENSION</span>
+    </a>
+    <a class="back" href="index.html" data-home aria-label="애월더펜션 홈으로" data-i18n-attr="aria-label:backAria"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">홈으로</span></a>
+    <div class="lang" role="group" aria-label="언어 / Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true" aria-label="한국어로 보기">KO</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" data-set-lang="en" aria-pressed="false" aria-label="View in English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="head" aria-label="객실 이용 안내" data-i18n-attr="aria-label:headAria">
+    <div class="wrap head-in">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">STAY GUIDE</p>
+        <h1 data-i18n="h1">객실 이용 안내</h1>
+      </div>
+      <p class="lead" data-i18n="lead">머무시는 동안 꼭 알아 두실 것만 짧게 모았어요.</p>
+    </div>
+  </section>
+
+  <!-- 1) 핵심 요약 4칸 -->
+  <section class="summary" aria-labelledby="sum-h">
+    <div class="wrap">
+      <h2 class="sum-label" id="sum-h" data-i18n="sumLabel">핵심 요약</h2>
+      <div class="summary-grid">
+        <a class="sum sum-call" href="tel:01052515540" data-tel-ko="tel:01052515540" data-tel-en="tel:+821052515540" aria-label="010-5251-5540 빠른 문의 전화" data-i18n-attr="aria-label:s1Aria">
+          <span class="sum-top">
+            <span class="sum-ico" aria-hidden="true">📞</span>
+            <span class="sum-k" data-i18n="s1k">빠른 문의</span>
+            <span class="sum-cta"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="s1go">바로 전화</span></span>
+          </span>
+          <strong class="sum-v" data-i18n="s1v">010-5251-5540</strong>
+          <span class="sum-sub" data-i18n="s1s">탭하면 바로 전화가 연결돼요</span>
+        </a>
+        <div class="sum">
+          <span class="sum-top"><span class="sum-ico" aria-hidden="true">📶</span><span class="sum-k" data-i18n="s2k">와이파이</span></span>
+          <strong class="sum-v" data-i18n="s2v">비밀번호 없음</strong>
+          <span class="sum-sub" data-i18n="s2s">바로 연결</span>
+        </div>
+        <div class="sum">
+          <span class="sum-top"><span class="sum-ico" aria-hidden="true">🧺</span><span class="sum-k" data-i18n="s3k">수건 교체 (연박 시)</span></span>
+          <strong class="sum-v" data-i18n="s3v">오전 11시까지</strong>
+          <span class="sum-sub" data-i18n="s3s">수건함에 넣어 문밖에</span>
+        </div>
+        <div class="sum sum-waste">
+          <span class="sum-top"><span class="sum-ico" aria-hidden="true">🐱</span><span class="sum-k" data-i18n="s4k">음식물 쓰레기</span></span>
+          <strong class="sum-v" data-i18n="s4v">1층 현관 안쪽</strong>
+          <span class="sum-sub" data-i18n="s4s">밖에 두면 고양이가 물어뜯어요</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) 짧은 아이콘 카드 3섹션 -->
+  <div class="sections">
+    <section class="sec" aria-labelledby="h-fac">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-n num" aria-hidden="true">01</span>
+          <h2 id="h-fac" data-i18n="sec1t">🧺 편의 · 시설 이용</h2>
+        </header>
+        <div class="cards">
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🧺</span>
+            <div class="card-body">
+              <h3 data-i18n="c1t">수건 교체 (연박 시)</h3>
+              <p data-i18n="c1d"><strong>오전 11시까지</strong> 젖은 수건을 수건함에 넣어 문밖에 두시면 새 수건으로 교체해 드립니다.</p>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🚿</span>
+            <div class="card-body">
+              <h3 data-i18n="c2t">온수 사용</h3>
+              <p data-i18n="c2d">뜨거운 물이 늦게 나올 경우, 수도꼭지를 왼쪽으로 돌린 뒤 3~5분 정도 기다려 주세요.</p>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">📶</span>
+            <div class="card-body">
+              <h3 data-i18n="c3t">와이파이</h3>
+              <p data-i18n="c3d">별도 비밀번호 없이 바로 연결해 사용하실 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🐱</span>
+            <div class="card-body">
+              <h3 data-i18n="c4t">음식물 쓰레기</h3>
+              <p data-i18n="c4d">건물 밖에 두시면 고양이가 물어뜯을 수 있어요. <strong>1층 현관 안쪽</strong>에 놓아 주세요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-safe">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-n num" aria-hidden="true">02</span>
+          <h2 id="h-safe" data-i18n="sec2t">🌿 쾌적하고 안전한 객실</h2>
+        </header>
+        <div class="cards">
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🦟</span>
+            <div class="card-body">
+              <h3 data-i18n="c5t">방충망 닫기</h3>
+              <p data-i18n="c5d">자연과 가까워 모기·파리가 들어올 수 있어요. 특히 오후부터는 방충망을 꼭 닫아 주세요.</p>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🔌</span>
+            <div class="card-body">
+              <h3 data-i18n="c6t">전자레인지 · 전기포트</h3>
+              <p data-i18n="c6d">전자레인지에 은박지·달걀 등은 금지, 전기포트는 물만 끓여 주세요.</p>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🔥</span>
+            <div class="card-body">
+              <h3 data-i18n="c7t">화기 사용 금지</h3>
+              <p data-i18n="c7d">가스버너 등 폭발·화재 위험이 있는 물건은 객실 내 사용이 어렵습니다.</p>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🐟</span>
+            <div class="card-body">
+              <h3 data-i18n="c8t">냄새가 강한 음식</h3>
+              <p data-i18n="c8d">고기·생선 등 강한 냄새가 남는 조리·섭취는 삼가 주세요.<small>심한 잔여 냄새 시 별도 청소 비용이 청구될 수 있어요.</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-together">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-n num" aria-hidden="true">03</span>
+          <h2 id="h-together" data-i18n="sec3t">🤝 함께 지켜 주세요</h2>
+        </header>
+        <div class="cards">
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🌙</span>
+            <div class="card-body">
+              <h3 data-i18n="c9t">정숙 시간</h3>
+              <p data-i18n="c9d">모두가 쉬어 가는 공간입니다. 늦은 밤에는 서로를 위해 조금만 조용히 배려해 주세요.</p>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-ico" aria-hidden="true">🐶</span>
+            <div class="card-body">
+              <h3 data-i18n="c10t">반려동물</h3>
+              <p data-i18n="c10d">사전 문의 후 <strong>101호에 한해</strong> 가능합니다.<small>그 외 객실은 출입 제한</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3) 도움이 필요하실 때 + 맛집 밴드 -->
+  <section class="help" aria-labelledby="help-h" aria-label="도움이 필요하실 때" data-i18n-attr="aria-label:helpAria">
+    <div class="wrap">
+      <div class="help-in">
+        <div>
+          <p class="help-k" data-i18n="helpK">연락처</p>
+          <h2 id="help-h" data-i18n="helpH">도움이 필요하실 때</h2>
+        </div>
+        <div class="help-tels">
+          <a class="help-tel" href="tel:01055785540" data-tel-ko="tel:01055785540" data-tel-en="tel:+821055785540" aria-label="010-5578-5540로 전화 걸기" data-i18n-attr="aria-label:tel1Aria">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+            <span class="num" data-i18n="tel1">010-5578-5540</span>
+          </a>
+          <a class="help-tel" href="tel:01052515540" data-tel-ko="tel:01052515540" data-tel-en="tel:+821052515540" aria-label="010-5251-5540로 전화 걸기" data-i18n-attr="aria-label:tel2Aria">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+            <span class="num" data-i18n="tel2">010-5251-5540</span>
+          </a>
+        </div>
+      </div>
+      <div class="help-foot">
+        <a class="help-food" href="food.html"><span data-i18n="foodBtn">🍽️ 인근 맛집 가이드 보기 →</span></a>
+        <p class="warm" data-i18n="warm">머무시는 동안 좋으셨다면 주변 분들께도 애월더펜션을 소개해 주세요!</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand" data-i18n="footBrand">애월더펜션</p>
+        <p data-i18n="footAddr">제주특별자치도 제주시 애월읍 신엄안3길 136-14</p>
+        <p class="foot-meta" data-i18n="footMeta">체크인 16:00 · 체크아웃 11:00</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html" data-home data-i18n="footHome">홈</a>
+        <a href="food.html" data-i18n="footFood">인근 맛집</a>
+        <a href="https://www.instagram.com/aw_the_pension/" target="_blank" rel="noopener noreferrer">@aw_the_pension</a>
+      </div>
+    </div>
+    <p class="foot-note">© 애월더펜션 · Aewol The Pension · 2026-12-24</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var LANG_KEY = 'aewol-lang';
+  var CFG = {
+    titleKo: "객실 이용 안내 | 애월더펜션",
+    titleEn: "Guest Guide | Aewol The Pension",
+    descKo: "애월더펜션 객실 이용 안내 — 빠른 문의, 와이파이, 수건 교체, 온수, 음식물 쓰레기, 방충망, 정숙 시간, 반려동물 안내를 한눈에.",
+    descEn: "Guest guide for Aewol The Pension — quick help, Wi-Fi, fresh towels, hot water, food waste, screens, quiet hours and pets, at a glance."
+  };
+  var I18N_EN = {
+    brandAria: "Aewol The Pension",
+    brandKo: "Aewol The Pension",
+    brandEn: "JEJU · AEWOL",
+    back: "Home",
+    backAria: "Back to Aewol The Pension home",
+    headAria: "Guest guide",
+    eyebrow: "STAY GUIDE",
+    h1: "Guest Guide",
+    lead: "Just the few things you need to know for a comfortable stay.",
+    sumLabel: "Key Info",
+    s1Aria: "Call +82 10-5251-5540 for quick help",
+    s1k: "Quick Help",
+    s1go: "Tap to call",
+    s1v: "+82 10-5251-5540",
+    s1s: "Tap and your phone will dial right away",
+    s2k: "Wi-Fi",
+    s2v: "No password",
+    s2s: "Just connect",
+    s3k: "Fresh Towels (2+ nights)",
+    s3v: "By 11:00 AM",
+    s3s: "Leave them in the towel box outside your door",
+    s4k: "Food Waste",
+    s4v: "Inside the 1st-floor entrance",
+    s4s: "Left outside, the cats will tear into it",
+    sec1t: "🧺 Convenience &amp; Facilities",
+    sec2t: "🌿 Comfort &amp; Safety",
+    sec3t: "🤝 Please Keep in Mind",
+    c1t: "Towel Change (2+ nights)",
+    c1d: "<strong>By 11:00 AM</strong>, put your used towels in the towel box outside your door and we'll swap them for fresh ones.",
+    c2t: "Hot Water",
+    c2d: "If hot water is slow to come out, turn the tap to the left and wait about 3–5 minutes.",
+    c3t: "Wi-Fi",
+    c3d: "No password needed — connect and use it right away.",
+    c4t: "Food Waste",
+    c4d: "If left outside the building, the cats may tear into it. Please put it <strong>inside the 1st-floor entrance</strong>.",
+    c5t: "Keep the Screens Closed",
+    c5d: "We're close to nature, so mosquitoes and flies can get in. Please keep the insect screens closed, especially from the afternoon on.",
+    c6t: "Microwave &amp; Electric Kettle",
+    c6d: "No foil, eggs or similar in the microwave, and use the electric kettle for water only.",
+    c7t: "No Open Flame",
+    c7d: "Gas burners and other items with explosion or fire risk cannot be used in the rooms.",
+    c8t: "Strong-Smelling Food",
+    c8d: "Please avoid cooking or eating meat, fish or other foods with strong lingering smells.<small>A separate cleaning fee may apply if strong odors remain.</small>",
+    c9t: "Quiet Hours",
+    c9d: "This is a place for everyone to rest. Late at night, please keep it a little quiet for the people around you.",
+    c10t: "Pets",
+    c10d: "Available in <strong>Room 101 only</strong>, after checking with us in advance.<small>No pets in any other room.</small>",
+    helpAria: "Help and contact",
+    helpK: "CONTACT",
+    helpH: "Need Help?",
+    tel1: "+82 10-5578-5540",
+    tel2: "+82 10-5251-5540",
+    tel1Aria: "Call +82 10-5578-5540",
+    tel2Aria: "Call +82 10-5251-5540",
+    foodBtn: "🍽️ See the Nearby Dining Guide →",
+    warm: "If you enjoyed your stay, we'd love it if you told others about Aewol The Pension!",
+    footBrand: "Aewol The Pension",
+    footAddr: "136-14 Sin-eoman 3-gil, Aewol-eup, Jeju-si, Jeju-do, Republic of Korea",
+    footMeta: "Check-in 16:00 · Check-out 11:00",
+    footHome: "Home",
+    footFood: "Nearby Restaurants"
+  };
+
+  var lang = 'ko';
+  var koHtml = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+    var k = el.getAttribute('data-i18n');
+    if (!(k in koHtml)) koHtml[k] = el.innerHTML;
+  });
+  var koAttrs = [];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-attr]'), function(el){
+    var pairs = el.getAttribute('data-i18n-attr').split(';');
+    var saved = {};
+    pairs.forEach(function(pair){
+      var bits = pair.split(':');
+      saved[bits[0]] = el.getAttribute(bits[0]) || '';
+    });
+    koAttrs.push({el:el, pairs:pairs, saved:saved});
+  });
+
+  /* ---------- language toggle (KO | EN) ---------- */
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+  function updateLangButtons(){
+    langBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    });
+  }
+  function applyLang(next){
+    lang = next === 'en' ? 'en' : 'ko';
+    var en = lang === 'en';
+    document.documentElement.lang = lang;
+    document.title = en ? CFG.titleEn : CFG.titleKo;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', en ? CFG.descEn : CFG.descKo);
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+      var k = el.getAttribute('data-i18n');
+      var v = en ? I18N_EN[k] : koHtml[k];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    koAttrs.forEach(function(rec){
+      rec.pairs.forEach(function(pair){
+        var bits = pair.split(':');
+        var attr = bits[0], key = bits[1];
+        var v = en ? I18N_EN[key] : rec.saved[attr];
+        if (v !== undefined) rec.el.setAttribute(attr, v);
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-home]'), function(a){
+      a.setAttribute('href', en ? 'index.html?lang=en' : 'index.html');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tel-ko]'), function(a){
+      a.setAttribute('href', en ? a.getAttribute('data-tel-en') : a.getAttribute('data-tel-ko'));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="food.html"]'), function(a){
+      a.setAttribute('href', en ? 'food.html?lang=en' : 'food.html');
+    });
+
+    updateLangButtons();
+  }
+  function readInitialLang(){
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q) {
+        q = q.toLowerCase();
+        if (q === 'en' || q === 'ko') return q;
+      }
+    } catch(e){}
+    try {
+      var s = localStorage.getItem(LANG_KEY);
+      if (s === 'en' || s === 'ko') return s;
+    } catch(e){}
+    return 'ko';
+  }
+  function saveLang(next){
+    try { localStorage.setItem(LANG_KEY, next); } catch(e){}
+    try {
+      var url = new URL(window.location.href);
+      if (next === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      window.history.replaceState(null, '', url.toString());
+    } catch(e){}
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var next = b.getAttribute('data-set-lang');
+      if (next === lang) return;
+      applyLang(next);
+      saveLang(next);
+    });
+  });
+
+  applyLang(readInitialLang());
+})();
+</script>
+</body>
+</html>
