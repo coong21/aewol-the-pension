@@ -1376,8 +1376,14 @@ html[lang="en"] .hero h1{font-size:clamp(2.05rem,5.6vw,4.15rem);letter-spacing:-
     document.title = lang === 'en' ? 'Aewol The Pension | Ocean-View Stay in Aewol, Jeju' : koTitle;
     applyStatic();
     updateLangButtons();
+    syncFoodLinks();
     renderRooms();
     if (current) fillSheet(current);
+  }
+  function syncFoodLinks(){
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="food.html"]'), function(a){
+      a.setAttribute('href', lang === 'en' ? 'food.html?lang=en' : 'food.html');
+    });
   }
   function readInitialLang(){
     try {

@@ -91,7 +91,12 @@ button{font-family:inherit}
   text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;
 }
 .back:hover{background:var(--plaster-2)}
-@media (max-width:520px){ .brand-en{display:none} .brand-ko{font-size:1.2rem} :root{--top-h:56px} .top-in{gap:10px} .back{padding:0 12px;font-size:.88rem} }
+.lang{display:flex;align-items:center;font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:.98rem;font-weight:600;letter-spacing:.07em;flex:none;margin-left:-8px}
+.lang button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:inherit;font:inherit;letter-spacing:inherit;min-height:44px;padding:0 7px;cursor:pointer;opacity:.62}
+.lang button[aria-pressed="true"]{opacity:1;font-weight:700;border-bottom-color:currentColor}
+.lang button:hover{opacity:1}
+.lang .lang-sep{opacity:.35;font-size:.86em;line-height:1;transform:translateY(-1px)}
+@media (max-width:520px){ .brand-en{display:none} .brand-ko{font-size:1.2rem} :root{--top-h:56px} .top-in{gap:10px} .back{padding:0 12px;font-size:.88rem} .lang{margin-left:-4px} .lang button{padding:0 6px} html[lang="en"] .brand-ko{font-size:1.04rem;letter-spacing:0} }
 
 /* ---------- page head ---------- */
 .page-head{padding:clamp(30px,5vw,58px) 0 clamp(22px,3vw,34px);background:var(--plaster)}
@@ -117,6 +122,8 @@ button{font-family:inherit}
 @media (min-width:1100px){
   .filters{gap:6px}
   .filters .chip{padding:0 11px}
+  html[lang="en"] .filters{gap:4px}
+  html[lang="en"] .filters .chip{padding:0 9px;font-size:.9rem}
 }
 .chip{
   flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;
@@ -151,11 +158,17 @@ button{font-family:inherit}
 .plate .num{font-size:1.4rem;line-height:1}
 .plate small{font-family:Pretendard,sans-serif;font-weight:500;font-size:.78rem;color:var(--ink-soft);margin-left:1px}
 .food-tags,.plate{pointer-events:none}
+html[lang="en"] .page-head h1{letter-spacing:-.015em;line-height:1.1}
+html[lang="en"] .plate{font-family:Pretendard,sans-serif;font-weight:600;font-size:.82rem}
+html[lang="en"] .plate .num{font-size:1.2rem}
+html[lang="en"] .plate small{font-size:.76rem}
 
 .food-body{display:flex;flex-direction:column;flex:1;padding:14px 16px 14px}
 .food-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .food-head h3{font-family:Hahmlet,serif;font-size:1.32rem;font-weight:700;margin:0;line-height:1.28}
 .food-head h3 span{font-family:Pretendard,sans-serif;font-weight:500;font-size:.74rem;color:var(--ink-soft);margin-left:6px;letter-spacing:0}
+html[lang="en"] .food-head h3{font-size:1.18rem;letter-spacing:-.01em}
+html[lang="en"] .food-head h3 span{font-size:.72rem;margin-left:8px;white-space:nowrap}
 .score{display:inline-flex;align-items:center;gap:3px;font-size:.86rem;font-weight:700;color:var(--sun);white-space:nowrap}
 .score .num{font-size:1.15em;line-height:1}
 .score small{font-weight:500;font-size:.8em;color:var(--ink-soft)}
@@ -195,64 +208,69 @@ button{font-family:inherit}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-size:.9rem}
 .foot-links a{display:inline-flex;align-items:center;min-height:44px}
 .foot-note{margin:14px 0 0;font-size:.78rem;line-height:1.7;color:#9BA7A5}
-@media (max-width:420px){ .food-head h3{font-size:1.22rem} }
+@media (max-width:420px){ .food-head h3{font-size:1.22rem} html[lang="en"] .food-head h3{font-size:1.12rem} }
 </style>
 </head>
 <body>
 
-<!-- 애월더펜션 인근 맛집 가이드 (2026-12-24) -->
+<!-- 애월더펜션 인근 맛집 가이드 · KO | EN (2026-12-24) -->
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="index.html" aria-label="애월더펜션">
-      <span class="brand-ko">애월더펜션</span>
-      <span class="brand-en">AEWOL THE PENSION</span>
+    <a class="brand" href="index.html" data-home aria-label="애월더펜션" data-i18n-attr="aria-label:brandAria">
+      <span class="brand-ko" data-i18n="brandKo">애월더펜션</span>
+      <span class="brand-en" data-i18n="brandEn">AEWOL THE PENSION</span>
     </a>
-    <a class="back" href="index.html"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>홈으로</span></a>
+    <a class="back" href="index.html" data-home aria-label="애월더펜션 홈으로" data-i18n-attr="aria-label:backAria"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">홈으로</span></a>
+    <div class="lang" role="group" aria-label="언어 / Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true" aria-label="한국어로 보기">KO</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" data-set-lang="en" aria-pressed="false" aria-label="View in English">EN</button>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="page-head" aria-label="맛집 가이드 소개">
+  <section class="page-head" aria-label="맛집 가이드 소개" data-i18n-attr="aria-label:pageAria">
     <div class="wrap">
-      <h1>애월더펜션 인근<br>맛집 가이드</h1>
-      <p class="lead">펜션에서 차로 10분 안팎. 신엄·고내·구엄·애월 해안도로와 애월항 주변에서 골라 본 <strong>22곳</strong>입니다(공항 가는 길의 정원 카페 1곳 포함). <strong>펜션에서 가까운 순</strong>으로 정리했어요.</p>
+      <h1 data-i18n="h1">애월더펜션 인근<br>맛집 가이드</h1>
+      <p class="lead" data-i18n="lead">펜션에서 차로 10분 안팎. 신엄·고내·구엄·애월 해안도로와 애월항 주변에서 골라 본 <strong>22곳</strong>입니다(공항 가는 길의 정원 카페 1곳 포함). <strong>펜션에서 가까운 순</strong>으로 정리했어요.</p>
     </div>
   </section>
 
-  <section class="foods" id="foods" aria-label="맛집 목록">
+  <section class="foods" id="foods" aria-label="맛집 목록" data-i18n-attr="aria-label:foodsAria">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="카테고리 필터">
-        <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">22</span></button>
-        <button class="chip" type="button" data-filter="meat" aria-pressed="false">🥩 고기·흑돼지 <span class="n">4</span></button>
-        <button class="chip" type="button" data-filter="seafood" aria-pressed="false">🐟 회·해산물·갈치 <span class="n">4</span></button>
-        <button class="chip" type="button" data-filter="noodle" aria-pressed="false">🍜 라면·국수·짬뽕 <span class="n">4</span></button>
-        <button class="chip" type="button" data-filter="asian" aria-pressed="false">🍛 이색·아시안 <span class="n">3</span></button>
-        <button class="chip" type="button" data-filter="local" aria-pressed="false">🍚 한식·해장국 <span class="n">2</span></button>
-        <button class="chip" type="button" data-filter="cafe" aria-pressed="false">☕ 카페·디저트 <span class="n">3</span></button>
-        <button class="chip" type="button" data-filter="pub" aria-pressed="false">🍺 술집·편의점 <span class="n">4</span></button>
+      <div class="filters" role="group" aria-label="카테고리 필터" data-i18n-attr="aria-label:filtersAria">
+        <button class="chip is-on" type="button" data-filter="all" data-ko="전체" data-en="All" data-emoji="" aria-pressed="true"><span class="chip-t">전체</span> <span class="n">22</span></button>
+        <button class="chip" type="button" data-filter="meat" data-ko="🥩 고기·흑돼지" data-en="BBQ &amp; Pork" data-emoji="🥩" aria-pressed="false"><span class="chip-t">🥩 고기·흑돼지</span> <span class="n">4</span></button>
+        <button class="chip" type="button" data-filter="seafood" data-ko="🐟 회·해산물·갈치" data-en="Seafood" data-emoji="🐟" aria-pressed="false"><span class="chip-t">🐟 회·해산물·갈치</span> <span class="n">4</span></button>
+        <button class="chip" type="button" data-filter="noodle" data-ko="🍜 라면·국수·짬뽕" data-en="Noodles" data-emoji="🍜" aria-pressed="false"><span class="chip-t">🍜 라면·국수·짬뽕</span> <span class="n">4</span></button>
+        <button class="chip" type="button" data-filter="asian" data-ko="🍛 이색·아시안" data-en="Asian &amp; Global" data-emoji="🍛" aria-pressed="false"><span class="chip-t">🍛 이색·아시안</span> <span class="n">3</span></button>
+        <button class="chip" type="button" data-filter="local" data-ko="🍚 한식·해장국" data-en="Korean &amp; Soup" data-emoji="🍚" aria-pressed="false"><span class="chip-t">🍚 한식·해장국</span> <span class="n">2</span></button>
+        <button class="chip" type="button" data-filter="cafe" data-ko="☕ 카페·디저트" data-en="Cafes" data-emoji="☕" aria-pressed="false"><span class="chip-t">☕ 카페·디저트</span> <span class="n">3</span></button>
+        <button class="chip" type="button" data-filter="pub" data-ko="🍺 술집·편의점" data-en="Pubs &amp; Convenience" data-emoji="🍺" aria-pressed="false"><span class="chip-t">🍺 술집·편의점</span> <span class="n">4</span></button>
       </div>
 
       <div class="food-grid" id="food-grid">
       <article class="food" data-cats="asian" data-key="mimi">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%8A%A4%EC%8B%9C%EB%B0%94+%EB%AF%B8%EB%AF%B8" target="_blank" rel="noopener noreferrer" aria-label="스시바 미미 네이버 검색 (새 탭)"><img src="food-images/sushibamimi.jpg" alt="숙성 초밥이 담긴 접시" decoding="async"></a>
-          <span class="food-tags"><span class="tag">스시·오마카세</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">1</span>분 <small>· 0.2km</small></span>
+          <span class="food-tags"><span class="tag m-tag">스시·오마카세</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">1</span>분</span> <small>· 0.2km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>스시바 미미<span>애월본점</span></h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">5.0</span> <small>(448)</small></span>
           </div>
-          <p class="food-line">숙성 사시미와 오마카세. 펜션에서 걸어갈 수 있는 해안도로 옆 스시바</p>
+          <p class="food-line m-line">숙성 사시미와 오마카세. 펜션에서 걸어갈 수 있는 해안도로 옆 스시바</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>화–일 14:00–23:00 · 수 휴무</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 412 지층 (고내리 76-1)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> 도보 3분</li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">화–일 14:00–23:00 · 수 휴무</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 412 지층 (고내리 76-1)</span></li>
+            <li class="m-walk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> <span>도보 3분</span></li>
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%8A%A4%EC%8B%9C%EB%B0%94%20%EB%AF%B8%EB%AF%B8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%8A%A4%EC%8B%9C%EB%B0%94%20%EB%AF%B8%EB%AF%B8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -260,23 +278,23 @@ button{font-family:inherit}
       <article class="food" data-cats="pub" data-key="gs25">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+GS25+%EC%95%A0%EC%9B%94%EC%8B%A0%EC%97%84%ED%8F%AC%EA%B5%AC%EC%A0%90" target="_blank" rel="noopener noreferrer" aria-label="GS25 애월신엄포구점 네이버 검색 (새 탭)"><img src="food-images/gs25.jpg" alt="밤에 불이 켜진 GS25 애월신엄포구점 외관" decoding="async"></a>
-          <span class="food-tags"><span class="tag">편의점 · 야식</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">1</span>분 <small>· 0.2km</small></span>
+          <span class="food-tags"><span class="tag m-tag">편의점 · 야식</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">1</span>분</span> <small>· 0.2km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>GS25 애월신엄포구점</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.8</span> <small>(5)</small></span>
           </div>
-          <p class="food-line">펜션에서 가장 가까운 편의점. 야식·간식·음료와 24시간 ATM·택배</p>
+          <p class="food-line m-line">펜션에서 가장 가까운 편의점. 야식·간식·음료와 24시간 ATM·택배</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 07:00–다음 날 01:00</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 416 1층 (신엄리 2844)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> 도보 4분</li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 07:00–다음 날 01:00</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 416 1층 (신엄리 2844)</span></li>
+            <li class="m-walk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> <span>도보 4분</span></li>
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20GS25%20%EC%95%A0%EC%9B%94%EC%8B%A0%EC%97%84%ED%8F%AC%EA%B5%AC%EC%A0%90" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20GS25%20%EC%95%A0%EC%9B%94%EC%8B%A0%EC%97%84%ED%8F%AC%EA%B5%AC%EC%A0%90" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -284,23 +302,23 @@ button{font-family:inherit}
       <article class="food" data-cats="pub" data-key="dabinjang">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EB%8B%A4%EB%B9%88%EC%9E%A5" target="_blank" rel="noopener noreferrer" aria-label="다빈장 네이버 검색 (새 탭)"><img src="food-images/dabinjang.jpg" alt="밤에 불이 켜진 다빈장 외관과 간판" decoding="async"></a>
-          <span class="food-tags"><span class="tag">호프·요리주점</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">1</span>분 <small>· 0.3km</small></span>
+          <span class="food-tags"><span class="tag m-tag">호프·요리주점</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">1</span>분</span> <small>· 0.3km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>다빈장</h3>
             
           </div>
-          <p class="food-line">수육튀김과 호프를 내는 작은 요리주점. 신엄안3길 골목, 펜션에서 걸어갈 거리</p>
+          <p class="food-line m-line">수육튀김과 호프를 내는 작은 요리주점. 신엄안3길 골목, 펜션에서 걸어갈 거리</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>19:00–00:00 · 목 휴무</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>신엄안3길 115</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> 도보 4분</li>
-            <li class="note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg> <span>방문 전 영업 확인 권장 · 구글 지도에 폐업으로 잘못 표시</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">19:00–00:00 · 목 휴무</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">신엄안3길 115</span></li>
+            <li class="m-walk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> <span>도보 4분</span></li>
+            <li class="note m-note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg> <span>방문 전 영업 확인 권장 · 구글 지도에 폐업으로 잘못 표시</span></li>
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%8B%A4%EB%B9%88%EC%9E%A5" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%8B%A4%EB%B9%88%EC%9E%A5" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -308,23 +326,23 @@ button{font-family:inherit}
       <article class="food" data-cats="meat" data-key="sunhui">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%88%9C%ED%9D%AC%EB%84%A4%ED%9D%91%EB%8F%BC%EC%A7%80" target="_blank" rel="noopener noreferrer" aria-label="순희네흑돼지 네이버 검색 (새 탭)"><img src="food-images/sunhuine.jpg" alt="숯불 위에서 구워지는 흑돼지" decoding="async"></a>
-          <span class="food-tags"><span class="tag">흑돼지 구이</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">2</span>분 <small>· 0.6km</small></span>
+          <span class="food-tags"><span class="tag m-tag">흑돼지 구이</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">2</span>분</span> <small>· 0.6km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>순희네흑돼지</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.0</span> <small>(22)</small></span>
           </div>
-          <p class="food-line">숯불 위 흑돼지 오겹살·목살. 고내포구 근처 작은 노포 감성</p>
+          <p class="food-line m-line">숯불 위 흑돼지 오겹살·목살. 고내포구 근처 작은 노포 감성</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>월–토 17:00–22:00 · 일 휴무</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 384-8</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> 도보 9분</li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">월–토 17:00–22:00 · 일 휴무</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 384-8</span></li>
+            <li class="m-walk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> <span>도보 9분</span></li>
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%88%9C%ED%9D%AC%EB%84%A4%ED%9D%91%EB%8F%BC%EC%A7%80" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%88%9C%ED%9D%AC%EB%84%A4%ED%9D%91%EB%8F%BC%EC%A7%80" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -332,23 +350,23 @@ button{font-family:inherit}
       <article class="food" data-cats="seafood" data-key="unidam">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%95%A0%EC%9B%94%EC%9A%B0%EB%8B%88%EB%8B%B4" target="_blank" rel="noopener noreferrer" aria-label="애월우니담 네이버 검색 (새 탭)"><img src="food-images/unidam.jpg" alt="성게덮밥 상차림" decoding="async"></a>
-          <span class="food-tags"><span class="tag">성게요리</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">2</span>분 <small>· 0.7km</small></span>
+          <span class="food-tags"><span class="tag m-tag">성게요리</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">2</span>분</span> <small>· 0.7km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>애월우니담</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.2</span> <small>(582)</small></span>
           </div>
-          <p class="food-line">성게덮밥(우니덮밥)과 성게미역국. 바다 보이는 2층 성게요리집</p>
+          <p class="food-line m-line">성게덮밥(우니덮밥)과 성게미역국. 바다 보이는 2층 성게요리집</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 09:00–14:30 · 16:00–19:30</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>고내로13길 107 2층</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> 도보 11분</li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 09:00–14:30 · 16:00–19:30</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">고내로13길 107 2층</span></li>
+            <li class="m-walk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> <span>도보 11분</span></li>
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%95%A0%EC%9B%94%EC%9A%B0%EB%8B%88%EB%8B%B4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%95%A0%EC%9B%94%EC%9A%B0%EB%8B%88%EB%8B%B4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -356,23 +374,23 @@ button{font-family:inherit}
       <article class="food" data-cats="noodle" data-key="eondeok">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%96%B8%EB%8D%95%EC%A7%91%EA%B5%AD%EC%88%98" target="_blank" rel="noopener noreferrer" aria-label="언덕집국수 네이버 검색 (새 탭)"><img src="food-images/eondeokjip.jpg" alt="바다가 보이는 언덕집국수 야외 테라스" decoding="async"></a>
-          <span class="food-tags"><span class="tag">고기국수</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">2</span>분 <small>· 1.0km</small></span>
+          <span class="food-tags"><span class="tag m-tag">고기국수</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">2</span>분</span> <small>· 1.0km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>언덕집국수</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.9</span> <small>(1543)</small></span>
           </div>
-          <p class="food-line">36시간 돈사골 육수에 흑돼지 수비드. 창가 자리 바다뷰 고기국수</p>
+          <p class="food-line m-line">36시간 돈사골 육수에 흑돼지 수비드. 창가 자리 바다뷰 고기국수</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 08:00–16:00 (LO 15:00)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 494</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> 도보 17분</li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 08:00–16:00 (LO 15:00)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 494</span></li>
+            <li class="m-walk"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"/><path d="M11 21l1.6-5.2-2.4-2.2 1.2-4.6 3.4 1.6 1.8 3M9 10.2l2-1.8M12.6 15.8l2.4 2 .8 3.2"/></svg> <span>도보 17분</span></li>
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%96%B8%EB%8D%95%EC%A7%91%EA%B5%AD%EC%88%98" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%96%B8%EB%8D%95%EC%A7%91%EA%B5%AD%EC%88%98" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -380,23 +398,23 @@ button{font-family:inherit}
       <article class="food" data-cats="pub" data-key="brooklyn">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EB%B8%8C%EB%A3%A8%ED%81%B4%EB%A6%B0+%EC%A0%9C%EC%A3%BC" target="_blank" rel="noopener noreferrer" aria-label="브루클린 제주 네이버 검색 (새 탭)"><img src="food-images/brooklyn.jpg" alt="해 질 녘 불이 켜진 브루클린 제주 외관과 간판" decoding="async"></a>
-          <span class="food-tags"><span class="tag">수제맥주·칵테일 펍</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">3</span>분 <small>· 1.5km</small></span>
+          <span class="food-tags"><span class="tag m-tag">수제맥주·칵테일 펍</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">3</span>분</span> <small>· 1.5km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>브루클린 제주</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.6</span> <small>(191)</small></span>
           </div>
-          <p class="food-line">수제맥주 &#x27;브루클린 라거&#x27;와 칵테일·위스키가 다양한 바. 신엄 중산간, 밤늦게까지</p>
+          <p class="food-line m-line">수제맥주 &#x27;브루클린 라거&#x27;와 칵테일·위스키가 다양한 바. 신엄 중산간, 밤늦게까지</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 19:00–02:00</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>제주시 애월읍 신엄연대길 30</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 19:00–02:00</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">제주시 애월읍 신엄연대길 30</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%B8%8C%EB%A3%A8%ED%81%B4%EB%A6%B0%20%EC%A0%9C%EC%A3%BC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%B8%8C%EB%A3%A8%ED%81%B4%EB%A6%B0%20%EC%A0%9C%EC%A3%BC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -404,23 +422,23 @@ button{font-family:inherit}
       <article class="food" data-cats="meat" data-key="jeongjik">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%A0%95%EC%A7%81%ED%95%9C%EB%8F%88" target="_blank" rel="noopener noreferrer" aria-label="정직한돈 네이버 검색 (새 탭)"><img src="food-images/jeongjikdon.jpg" alt="참숯 불판 위 흑돼지와 새우·전복" decoding="async"></a>
-          <span class="food-tags"><span class="tag">흑돼지 구이</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">4</span>분 <small>· 1.8km</small></span>
+          <span class="food-tags"><span class="tag m-tag">흑돼지 구이</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">4</span>분</span> <small>· 1.8km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>정직한돈<span>본점</span></h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.3</span> <small>(451)</small></span>
           </div>
-          <p class="food-line">숙성 흑돼지 해물모둠(흑돼지·전복·딱새우·수제소시지). 참숯 구이</p>
+          <p class="food-line m-line">숙성 흑돼지 해물모둠(흑돼지·전복·딱새우·수제소시지). 참숯 구이</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 11:00–23:00 (브레이크 15:00–17:00)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 253 · 고내포구 앞</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 11:00–23:00 (브레이크 15:00–17:00)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 253 · 고내포구 앞</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%A0%95%EC%A7%81%ED%95%9C%EB%8F%88" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%A0%95%EC%A7%81%ED%95%9C%EB%8F%88" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -428,23 +446,23 @@ button{font-family:inherit}
       <article class="food" data-cats="noodle" data-key="noraba">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EB%85%B8%EB%9D%BC%EB%B0%94" target="_blank" rel="noopener noreferrer" aria-label="노라바 네이버 검색 (새 탭)"><img src="food-images/noraba.jpg" alt="전복과 딱새우가 올라간 해물라면" decoding="async"></a>
-          <span class="food-tags"><span class="tag">해물라면</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">4</span>분 <small>· 1.8km</small></span>
+          <span class="food-tags"><span class="tag m-tag">해물라면</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">4</span>분</span> <small>· 1.8km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>노라바</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.2</span> <small>(1654)</small></span>
           </div>
-          <p class="food-line">전복·딱새우 넣은 해물라면 전문. 해안도로의 웨이팅 맛집</p>
+          <p class="food-line m-line">전복·딱새우 넣은 해물라면 전문. 해안도로의 웨이팅 맛집</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>10:00–14:00 · 15:00–16:30 (토·일 15:00–17:00)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 570-1</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">10:00–14:00 · 15:00–16:30 (토·일 15:00–17:00)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 570-1</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%85%B8%EB%9D%BC%EB%B0%94" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%85%B8%EB%9D%BC%EB%B0%94" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -452,23 +470,23 @@ button{font-family:inherit}
       <article class="food" data-cats="meat" data-key="dotbat">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EB%8F%9D%EB%B0%AD" target="_blank" rel="noopener noreferrer" aria-label="돝밭 네이버 검색 (새 탭)"><img src="food-images/dotbat.jpg" alt="고내포구 바다를 배경으로 차려진 흑돼지 상차림" decoding="async"></a>
-          <span class="food-tags"><span class="tag">흑돼지 구이</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">4</span>분 <small>· 1.9km</small></span>
+          <span class="food-tags"><span class="tag m-tag">흑돼지 구이</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">4</span>분</span> <small>· 1.9km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>돝밭<span>애월흑돼지</span></h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.7</span> <small>(110)</small></span>
           </div>
-          <p class="food-line">고내포구 앞 바다 보이는 흑돼지 구이. 돝밭 세트 500g(흑오겹+흑목살)</p>
+          <p class="food-line m-line">고내포구 앞 바다 보이는 흑돼지 구이. 돝밭 세트 500g(흑오겹+흑목살)</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 11:30–22:00 (브레이크 15:30–17:00)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 249 · 고내포구 앞</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 11:30–22:00 (브레이크 15:30–17:00)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 249 · 고내포구 앞</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%8F%9D%EB%B0%AD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%8F%9D%EB%B0%AD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -476,23 +494,23 @@ button{font-family:inherit}
       <article class="food" data-cats="local" data-key="aewolmom">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%95%A0%EC%9B%94%EC%97%84%EB%A7%88" target="_blank" rel="noopener noreferrer" aria-label="애월엄마 네이버 검색 (새 탭)"><img src="food-images/aewolmom.jpg" alt="뚝배기에 끓는 차돌해장국" decoding="async"></a>
-          <span class="food-tags"><span class="tag">한우 해장국</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">6</span>분 <small>· 2.2km</small></span>
+          <span class="food-tags"><span class="tag m-tag">한우 해장국</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">6</span>분</span> <small>· 2.2km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>애월엄마</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.6</span> <small>(260)</small></span>
           </div>
-          <p class="food-line">한우 뼈 육수 차돌해장국·소고기해장국. 새벽 6시부터 아침 한 끼</p>
+          <p class="food-line m-line">한우 뼈 육수 차돌해장국·소고기해장국. 새벽 6시부터 아침 한 끼</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 06:00–15:00 (LO 14:30)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>일주서로 6699 · 신엄중학교 서쪽</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 06:00–15:00 (LO 14:30)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">일주서로 6699 · 신엄중학교 서쪽</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%95%A0%EC%9B%94%EC%97%84%EB%A7%88" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%95%A0%EC%9B%94%EC%97%84%EB%A7%88" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -500,23 +518,23 @@ button{font-family:inherit}
       <article class="food" data-cats="local" data-key="samyung">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%82%BC%EC%98%81%EC%8B%9D%EB%8B%B9" target="_blank" rel="noopener noreferrer" aria-label="삼영식당 네이버 검색 (새 탭)"><img src="food-images/samyung.jpg" alt="몸국과 갈치구이 상차림" decoding="async"></a>
-          <span class="food-tags"><span class="tag">몸국·로컬</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">5</span>분 <small>· 2.7km</small></span>
+          <span class="food-tags"><span class="tag m-tag">몸국·로컬</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">5</span>분</span> <small>· 2.7km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>삼영식당</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.3</span> <small>(229)</small></span>
           </div>
-          <p class="food-line">20년 넘은 동네 몸국집. 몸국·흑돼지김치찌개·갈치조림</p>
+          <p class="food-line m-line">20년 넘은 동네 몸국집. 몸국·흑돼지김치찌개·갈치조림</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>월–토 08:30–20:30 · 일 휴무</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>일주서로 6748 (신엄리 705-2)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">월–토 08:30–20:30 · 일 휴무</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">일주서로 6748 (신엄리 705-2)</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%82%BC%EC%98%81%EC%8B%9D%EB%8B%B9" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%82%BC%EC%98%81%EC%8B%9D%EB%8B%B9" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -524,23 +542,23 @@ button{font-family:inherit}
       <article class="food" data-cats="cafe" data-key="noeulri">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EB%85%B8%EC%9D%84%EB%A6%AC" target="_blank" rel="noopener noreferrer" aria-label="노을리 네이버 검색 (새 탭)"><img src="food-images/noeulri.jpg" alt="노을빛 조명이 켜진 노을리 카페 내부" decoding="async"></a>
-          <span class="food-tags"><span class="tag">베이커리 카페</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">6</span>분 <small>· 2.8km</small></span>
+          <span class="food-tags"><span class="tag m-tag">베이커리 카페</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">6</span>분</span> <small>· 2.8km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>노을리</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.3</span> <small>(710)</small></span>
           </div>
-          <p class="food-line">바다 보이는 베이커리 카페. 연탄빵·현무암크림치즈·노을리에이드</p>
+          <p class="food-line m-line">바다 보이는 베이커리 카페. 연탄빵·현무암크림치즈·노을리에이드</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 09:00–21:00</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 654 (구엄리 1219-5)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 09:00–21:00</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 654 (구엄리 1219-5)</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%85%B8%EC%9D%84%EB%A6%AC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EB%85%B8%EC%9D%84%EB%A6%AC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -548,47 +566,47 @@ button{font-family:inherit}
       <article class="food" data-cats="meat noodle" data-key="haeseong">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%ED%95%B4%EC%84%B1%EB%8F%84%EB%9A%9C%EB%A6%AC" target="_blank" rel="noopener noreferrer" aria-label="해성도뚜리 네이버 검색 (새 탭)"><img src="food-images/haeseong.jpg" alt="토마토짬뽕 뚝배기 — 황게와 딱새우" decoding="async"></a>
-          <span class="food-tags"><span class="tag">흑돼지 · 토마토짬뽕</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">6</span>분 <small>· 2.9km</small></span>
+          <span class="food-tags"><span class="tag m-tag">흑돼지 · 토마토짬뽕</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">6</span>분</span> <small>· 2.9km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>해성도뚜리</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.2</span> <small>(438)</small></span>
           </div>
-          <p class="food-line">흑돼지 구이와 토마토짬뽕(황게·딱새우)을 한 자리에서. 길 건너 바다</p>
+          <p class="food-line m-line">흑돼지 구이와 토마토짬뽕(황게·딱새우)을 한 자리에서. 길 건너 바다</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>11:30–21:30 · 화 휴무</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 682 (구엄리 1258)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">11:30–21:30 · 화 휴무</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 682 (구엄리 1258)</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%ED%95%B4%EC%84%B1%EB%8F%84%EB%9A%9C%EB%A6%AC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
-            <a class="btn btn-ig btn-sm" href="https://www.instagram.com/p/DhSR6R6ErD3/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>인스타 후기</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%ED%95%B4%EC%84%B1%EB%8F%84%EB%9A%9C%EB%A6%AC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-ig btn-sm m-insta" href="https://www.instagram.com/p/DhSR6R6ErD3/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>인스타 후기</span></a>
           </div>
         </div>
       </article>
       <article class="food" data-cats="seafood" data-key="port">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%95%A0%EC%9B%94%ED%95%AD%ED%8F%AC%EA%B5%AC%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer" aria-label="애월항포구횟집 네이버 검색 (새 탭)"><img src="food-images/aewolport.jpg" alt="모듬회와 해산물이 차려진 한 상" decoding="async"></a>
-          <span class="food-tags"><span class="tag">회·해산물</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">9</span>분 <small>· 3.9km</small></span>
+          <span class="food-tags"><span class="tag m-tag">회·해산물</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">9</span>분</span> <small>· 3.9km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>애월항포구횟집</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.0</span> <small>(127)</small></span>
           </div>
-          <p class="food-line">제철 활어 모듬회 코스에 스끼다시 옛날통닭까지. 애월항 포구 2층</p>
+          <p class="food-line m-line">제철 활어 모듬회 코스에 스끼다시 옛날통닭까지. 애월항 포구 2층</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 11:00–22:00</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월로11길 22 2층</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 11:00–22:00</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월로11길 22 2층</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%95%A0%EC%9B%94%ED%95%AD%ED%8F%AC%EA%B5%AC%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%95%A0%EC%9B%94%ED%95%AD%ED%8F%AC%EA%B5%AC%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -596,23 +614,23 @@ button{font-family:inherit}
       <article class="food" data-cats="asian noodle" data-key="hotang">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%ED%98%B8%ED%83%95" target="_blank" rel="noopener noreferrer" aria-label="호탕 네이버 검색 (새 탭)"><img src="food-images/hotang.jpg" alt="새우완자탕면 한 그릇" decoding="async"></a>
-          <span class="food-tags"><span class="tag">홍콩식 국수</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">10</span>분 <small>· 4.2km</small></span>
+          <span class="food-tags"><span class="tag m-tag">홍콩식 국수</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">10</span>분</span> <small>· 4.2km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>호탕</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.2</span> <small>(128)</small></span>
           </div>
-          <p class="food-line">홍콩식 양지탕면·새우완자탕면·동파육덮밥. 애월항 골목 국수집</p>
+          <p class="food-line m-line">홍콩식 양지탕면·새우완자탕면·동파육덮밥. 애월항 골목 국수집</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>화–토 10:00–15:00 (LO 14:30) · 월·일 휴무</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월로8길 8 (애월리 1574-2)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">화–토 10:00–15:00 (LO 14:30) · 월·일 휴무</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월로8길 8 (애월리 1574-2)</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%ED%98%B8%ED%83%95" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%ED%98%B8%ED%83%95" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -620,23 +638,23 @@ button{font-family:inherit}
       <article class="food" data-cats="seafood" data-key="uyeongdam">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%9A%B0%EC%98%81%EB%8B%B4" target="_blank" rel="noopener noreferrer" aria-label="우영담 네이버 검색 (새 탭)"><img src="food-images/uyeongdam.jpg" alt="전복 요리 한 접시" decoding="async"></a>
-          <span class="food-tags"><span class="tag">전복요리</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">10</span>분 <small>· 4.4km</small></span>
+          <span class="food-tags"><span class="tag m-tag">전복요리</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">10</span>분</span> <small>· 4.4km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>우영담</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">3.8</span> <small>(451)</small></span>
           </div>
-          <p class="food-line">전복돌솥밥·전복뚝배기·전복죽. 게우젓을 비벼 먹는 전복 전문</p>
+          <p class="food-line m-line">전복돌솥밥·전복뚝배기·전복죽. 게우젓을 비벼 먹는 전복 전문</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 08:30–19:30</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월로 86</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 08:30–19:30</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월로 86</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%9A%B0%EC%98%81%EB%8B%B4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%9A%B0%EC%98%81%EB%8B%B4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -644,23 +662,23 @@ button{font-family:inherit}
       <article class="food" data-cats="seafood" data-key="gwanghae">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%A0%9C%EC%A3%BC%EA%B4%91%ED%95%B4" target="_blank" rel="noopener noreferrer" aria-label="광해 네이버 검색 (새 탭)"><img src="food-images/gwanghae.jpg" alt="바다가 보이는 창가 자리에 차려진 갈치 정식" decoding="async"></a>
-          <span class="food-tags"><span class="tag">갈치구이·조림</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">10</span>분 <small>· 4.8km</small></span>
+          <span class="food-tags"><span class="tag m-tag">갈치구이·조림</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">10</span>분</span> <small>· 4.8km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>광해<span>제주광해 애월본점</span></h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.5</span> <small>(2198)</small></span>
           </div>
-          <p class="food-line">통갈치구이·갈치조림 전문. 애월해안로 바다 바로 앞</p>
+          <p class="food-line m-line">통갈치구이·갈치조림 전문. 애월해안로 바다 바로 앞</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 10:00–20:00</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월해안로 867</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 10:00–20:00</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월해안로 867</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%A0%9C%EC%A3%BC%EA%B4%91%ED%95%B4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%A0%9C%EC%A3%BC%EA%B4%91%ED%95%B4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -668,23 +686,23 @@ button{font-family:inherit}
       <article class="food" data-cats="cafe" data-key="haejigae">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%ED%95%B4%EC%A7%80%EA%B0%9C" target="_blank" rel="noopener noreferrer" aria-label="해지개 네이버 검색 (새 탭)"><img src="food-images/haejigae.jpg" alt="바다를 바라보는 해지개 테라스 자리" decoding="async"></a>
-          <span class="food-tags"><span class="tag">오션뷰 카페</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">12</span>분 <small>· 5.3km</small></span>
+          <span class="food-tags"><span class="tag m-tag">오션뷰 카페</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">12</span>분</span> <small>· 5.3km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>해지개</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.8</span> <small>(2241)</small></span>
           </div>
-          <p class="food-line">한담해변 앞 한옥 컨셉 오션뷰 카페. 제주 기념품숍까지</p>
+          <p class="food-line m-line">한담해변 앞 한옥 컨셉 오션뷰 카페. 제주 기념품숍까지</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 09:00–21:00 (LO 20:20)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애월북서길 52</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 09:00–21:00 (LO 20:20)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애월북서길 52</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%ED%95%B4%EC%A7%80%EA%B0%9C" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%ED%95%B4%EC%A7%80%EA%B0%9C" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -692,23 +710,23 @@ button{font-family:inherit}
       <article class="food" data-cats="asian" data-key="indian">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%9D%B8%EB%94%94%EC%96%B8%ED%82%A4%EC%B9%9C" target="_blank" rel="noopener noreferrer" aria-label="인디언키친 네이버 검색 (새 탭)"><img src="food-images/indiankitchen.jpg" alt="커리와 난·볶음면이 놓인 인디언키친 상차림" decoding="async"></a>
-          <span class="food-tags"><span class="tag">인도커리</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">11</span>분 <small>· 5.4km</small></span>
+          <span class="food-tags"><span class="tag m-tag">인도커리</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">11</span>분</span> <small>· 5.4km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>인디언키친</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.6</span> <small>(1397)</small></span>
           </div>
-          <p class="food-line">버터치킨·탄두리치킨·치즈난. 애원로 숲속 인도 레스토랑</p>
+          <p class="food-line m-line">버터치킨·탄두리치킨·치즈난. 애원로 숲속 인도 레스토랑</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 11:30–22:00</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>애원로 191</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 11:30–22:00</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">애원로 191</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%9D%B8%EB%94%94%EC%96%B8%ED%82%A4%EC%B9%9C" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%9D%B8%EB%94%94%EC%96%B8%ED%82%A4%EC%B9%9C" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -716,23 +734,23 @@ button{font-family:inherit}
       <article class="food" data-cats="pub" data-key="dal">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%9D%B4%EC%9E%90%EC%B9%B4%EC%95%BC+%EB%8B%AC" target="_blank" rel="noopener noreferrer" aria-label="이자카야 달 네이버 검색 (새 탭)"><img src="food-images/dal.jpg" alt="이자카야 달의 구이 안주 한 접시" decoding="async"></a>
-          <span class="food-tags"><span class="tag">이자카야</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">12</span>분 <small>· 6.2km</small></span>
+          <span class="food-tags"><span class="tag m-tag">이자카야</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">12</span>분</span> <small>· 6.2km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>이자카야 달</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.2</span> <small>(125)</small></span>
           </div>
-          <p class="food-line">제주산 고등어회·딱새우회와 사시미, 해산물 안주를 내는 가문동길 이자카야</p>
+          <p class="food-line m-line">제주산 고등어회·딱새우회와 사시미, 해산물 안주를 내는 가문동길 이자카야</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>매일 17:00–01:00</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>제주시 애월읍 가문동길 27-8</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">매일 17:00–01:00</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">제주시 애월읍 가문동길 27-8</span></li>
             
             
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%9D%B4%EC%9E%90%EC%B9%B4%EC%95%BC%20%EB%8B%AC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%95%A0%EC%9B%94%20%EC%9D%B4%EC%9E%90%EC%B9%B4%EC%95%BC%20%EB%8B%AC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
             
           </div>
         </div>
@@ -740,30 +758,30 @@ button{font-family:inherit}
       <article class="food" data-cats="cafe" data-key="yuji">
         <div class="food-media">
           <a class="food-photo" href="https://search.naver.com/search.naver?query=%EC%A0%9C%EC%A3%BC+%EC%9C%A0%EC%A7%80%EC%BB%A4%ED%94%BC%EC%9B%8D%EC%8A%A4" target="_blank" rel="noopener noreferrer" aria-label="유지커피웍스 네이버 검색 (새 탭)"><img src="food-images/yujicoffee.jpg" alt="수백 년 댕유지나무 정원" decoding="async"></a>
-          <span class="food-tags"><span class="tag">정원 카페 · 공항 가는 길</span></span>
-          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> 차로 <span class="num">26</span>분 <small>· 18.6km</small></span>
+          <span class="food-tags"><span class="tag m-tag">정원 카페 · 공항 가는 길</span></span>
+          <span class="plate"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l1.8-4.2A2 2 0 0 1 8.6 5.6h6.8a2 2 0 0 1 1.8 1.2L19 11v5"/><path d="M3.5 16h17a1 1 0 0 1 1 1v1.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V17a1 1 0 0 1 1-1z"/><circle cx="7.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r=".9" fill="currentColor" stroke="none"/></svg> <span class="plate-txt">차로 <span class="num">26</span>분</span> <small>· 18.6km</small></span>
         </div>
         <div class="food-body">
           <div class="food-head">
             <h3>유지커피웍스</h3>
             <span class="score" title="Google 지도 평점"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.38l-5.7 3-1.09-6.36-4.62-4.5 6.38-.93z"/></svg> <span class="num">4.4</span> <small>(128)</small></span>
           </div>
-          <p class="food-line">수백 년 댕유지나무 정원 카페. 아몬드크림라떼·유지롤, 공항 가는 길에</p>
+          <p class="food-line m-line">수백 년 댕유지나무 정원 카페. 아몬드크림라떼·유지롤, 공항 가는 길에</p>
           <ul class="food-meta">
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span>월–금 10:30–19:00 · 토–일 10:30–20:00 (LO 30분 전)</span></li>
-            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>오남로 297 (오라이동 48-5)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> <span class="m-hours">월–금 10:30–19:00 · 토–일 10:30–20:00 (LO 30분 전)</span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="m-addr">오남로 297 (오라이동 48-5)</span></li>
             
-            <li class="note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg> <span>아이 동반 불가(키즈케어) · 반려동물 불가</span></li>
+            <li class="note m-note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg> <span>아이 동반 불가(키즈케어) · 반려동물 불가</span></li>
           </ul>
           <div class="food-foot">
-            <a class="btn btn-line btn-sm" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%9C%A0%EC%A7%80%EC%BB%A4%ED%94%BC%EC%9B%8D%EC%8A%A4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
-            <a class="btn btn-ig btn-sm" href="https://www.instagram.com/p/DhU3P8TEhr9/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>인스타 후기</span></a>
+            <a class="btn btn-line btn-sm m-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%9C%A0%EC%A7%80%EC%BB%A4%ED%94%BC%EC%9B%8D%EC%8A%A4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a>
+            <a class="btn btn-ig btn-sm m-insta" href="https://www.instagram.com/p/DhU3P8TEhr9/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>인스타 후기</span></a>
           </div>
         </div>
       </article>
       </div>
 
-      <p class="foods-note"><strong>안내</strong> · 영업시간·평점은 2026년 12월 24일 Google 지도·카카오맵·네이버 지도 기준이며, 브레이크 타임·휴무는 매장 사정에 따라 달라질 수 있어요. 방문 전 지도 앱에서 최신 영업정보를 확인해 주세요. 이동 시간은 펜션(제주시 애월읍 신엄안3길 136-14) 출발 기준 TMAP 실시간 교통(차로) · 카카오맵 경로(도보) 기준입니다. 사진을 누르면 네이버 검색 결과로 이동하고, <strong>네이버 지도</strong> 버튼으로 위치를 볼 수 있어요. <strong>인스타 후기</strong> 버튼은 펜션 인스타그램(@aw_the_pension)에 실제로 올린 게시물에만 연결되어 있습니다. <strong>다빈장</strong>은 구글 지도에 폐업으로 잘못 표시되어 있으니 방문 전 영업 여부를 꼭 확인해 주세요.</p>
+      <p class="foods-note" data-i18n="note"><strong>안내</strong> · 영업시간·평점은 2026년 12월 24일 Google 지도·카카오맵·네이버 지도 기준이며, 브레이크 타임·휴무는 매장 사정에 따라 달라질 수 있어요. 방문 전 지도 앱에서 최신 영업정보를 확인해 주세요. 이동 시간은 펜션(제주시 애월읍 신엄안3길 136-14) 출발 기준 TMAP 실시간 교통(차로) · 카카오맵 경로(도보) 기준입니다. 사진을 누르면 네이버 검색 결과로 이동하고, <strong>네이버 지도</strong> 버튼으로 위치를 볼 수 있어요. <strong>인스타 후기</strong> 버튼은 펜션 인스타그램(@aw_the_pension)에 실제로 올린 게시물에만 연결되어 있습니다. <strong>다빈장</strong>은 구글 지도에 폐업으로 잘못 표시되어 있으니 방문 전 영업 여부를 꼭 확인해 주세요.</p>
     </div>
   </section>
 </main>
@@ -772,25 +790,37 @@ button{font-family:inherit}
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <p class="foot-brand">애월더펜션</p>
-        <p>제주특별자치도 제주시 애월읍 신엄안3길 136-14</p>
+        <p class="foot-brand" data-i18n="footBrand">애월더펜션</p>
+        <p data-i18n="footAddr">제주특별자치도 제주시 애월읍 신엄안3길 136-14</p>
       </div>
       <div class="foot-links">
-        <a href="index.html">홈</a>
+        <a href="index.html" data-home data-i18n="footHome">홈</a>
         <a href="https://www.instagram.com/aw_the_pension/" target="_blank" rel="noopener noreferrer">@aw_the_pension</a>
-        <a href="tel:+821048695777">010-4869-5777</a>
+        <a href="tel:+821048695777" data-i18n="footPhone">010-4869-5777</a>
       </div>
     </div>
-    <p class="foot-note">사진은 각 매장 지도 플레이스의 공개 사진(유지커피웍스·해성도뚜리는 펜션 보유 사진)을 사용했습니다. · 2026-12-24 기준</p>
+    <p class="foot-note" data-i18n="footNote">사진은 각 매장 지도 플레이스의 공개 사진(유지커피웍스·해성도뚜리는 펜션 보유 사진)을 사용했습니다. · 2026-12-24 기준</p>
   </div>
 </footer>
 
 <script>
 (function(){
   'use strict';
+  var LANG_KEY = 'aewol-lang';
+  var CFG = {"titleKo": "애월더펜션 인근 맛집 가이드", "titleEn": "Nearby Dining Guide | Aewol The Pension", "homeKo": "index.html", "homeEn": "index.html?lang=en", "descKo": "제주 애월더펜션에서 가까운 맛집 22곳을 거리순으로 정리했습니다. 흑돼지·해산물·국수·카페·술집까지 네이버 지도로 바로 확인하세요.", "descEn": "22 restaurants near Aewol The Pension in Jeju, sorted closest first — black pork, seafood, noodles, cafés and pubs, all linked to Google Maps."};
+  var I18N_EN = {"brandAria": "Aewol The Pension", "brandKo": "Aewol The Pension", "brandEn": "JEJU · AEWOL", "back": "Home", "backAria": "Back to Aewol The Pension home", "pageAria": "About the dining guide", "h1": "Aewol The Pension<br>Nearby Dining Guide", "foodsAria": "Restaurant list", "filtersAria": "Category filter", "footBrand": "Aewol The Pension", "footAddr": "136-14 Sin-eoman 3-gil, Aewol-eup, Jeju-si, Jeju-do, Republic of Korea", "footHome": "Home", "footPhone": "+82 10-4869-5777", "lead": "22 local spots, most within about 10 minutes by car of Aewol The Pension — along the Sin-eom, Gonae, Gueom and Aewol coastal roads and around Aewol Port, plus one garden café on the way to the airport. Sorted <strong>closest first<\/strong>.", "note": "<strong>Good to know<\/strong> · Hours and ratings are as listed on Google Maps, Kakao Map and Naver Map on December 24, 2026; break times and days off can change, so please check the latest hours in a map app before you go. Travel times are from Aewol The Pension (136-14 Sin-eoman 3-gil, Aewol-eup, Jeju-si), using live TMAP traffic (drive) and Kakao Map routes (walk). Tap a photo to open the restaurant on <strong>Google Maps<\/strong>, or use the <strong>Google Maps<\/strong> button to see its location. The <strong>Instagram<\/strong> button appears only for posts actually shared on the pension's Instagram (@aw_the_pension). <strong>Dabinjang<\/strong> is mistakenly marked as closed on Google Maps, so please call ahead to confirm before visiting.", "footNote": "Photos are public photos from each restaurant's map listing (Haeseong Dotturi and Yuji Coffee Works are pension-owned photos). · As of December 24, 2026"};
+  var PLACES_EN = {"mimi": {"heading": "Sushi Bar Mimi", "kr": "스시바 미미 애월본점", "tag": "Sushi · Omakase", "line": "Aged sashimi and omakase at a small sushi bar along the coastal road, within walking distance of the pension.", "hours": "Tue–Sun 14:00–23:00 · Closed Wed", "addr": "412 Aewolhaean-ro, B1 (Gonae-ri 76-1)", "walk": "3 min walk", "note": "", "alt": "A plate of aged sushi", "map": "https://maps.google.com/?cid=18122153488106065504", "drive": "1", "km": "0.2"}, "gs25": {"heading": "GS25 Sin-eom Port", "kr": "GS25 애월신엄포구점", "tag": "Convenience store · Late-night", "line": "The closest convenience store to the pension — late-night snacks, drinks, a 24-hour ATM and parcel pickup.", "hours": "Daily 07:00–01:00 (next day)", "addr": "416 Aewolhaean-ro, 1F (Sin-eom-ri 2844)", "walk": "4 min walk", "note": "", "alt": "GS25 Sin-eom Port storefront lit up at night", "map": "https://www.google.com/maps/search/?api=1&query=GS25+%EC%95%A0%EC%9B%94%EC%8B%A0%EC%97%84%ED%8F%AC%EA%B5%AC%EC%A0%90+%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94%ED%95%B4%EC%95%88%EB%A1%9C+416", "drive": "1", "km": "0.2"}, "dabinjang": {"heading": "Dabinjang", "kr": "다빈장", "tag": "Pub · Late-night bites", "line": "A tiny pub serving crispy pork and cold beer in a Sin-eoman 3-gil alley, a short walk from the pension.", "hours": "19:00–00:00 · Closed Thu", "addr": "115 Sin-eoman 3-gil", "walk": "4 min walk", "note": "Call ahead to confirm hours · mistakenly marked closed on Google Maps", "alt": "Dabinjang storefront and sign lit up at night", "map": "https://www.google.com/maps/search/?api=1&query=%EB%8B%A4%EB%B9%88%EC%9E%A5+%EC%A0%9C%EC%A3%BC+%EC%95%A0%EC%9B%94+%EC%8B%A0%EC%97%84%EC%95%883%EA%B8%B8+115", "drive": "1", "km": "0.3"}, "sunhui": {"heading": "Sunhui's Black Pork", "kr": "순희네흑돼지", "tag": "Charcoal-grilled black pork", "line": "Black pork belly and shoulder grilled over charcoal, with the feel of a tiny old-school local spot near Gonae Port.", "hours": "Mon–Sat 17:00–22:00 · Closed Sun", "addr": "384-8 Aewolhaean-ro", "walk": "9 min walk", "note": "", "alt": "Black pork grilling over charcoal", "map": "https://maps.google.com/?cid=5541262933599329063", "drive": "2", "km": "0.6"}, "unidam": {"heading": "Aewol Unidam", "kr": "애월우니담", "tag": "Sea urchin dishes", "line": "Sea urchin rice bowl (uni donburi) and sea urchin seaweed soup at a second-floor spot with an ocean view.", "hours": "Daily 09:00–14:30 · 16:00–19:30", "addr": "107 Gonae-ro 13-gil, 2F", "walk": "11 min walk", "note": "", "alt": "Sea urchin rice bowl set", "map": "https://maps.google.com/?cid=17206098909967521826", "drive": "2", "km": "0.7"}, "eondeok": {"heading": "Eondeokjip Noodles", "kr": "언덕집국수", "tag": "Pork noodle soup", "line": "Pork guksu in a 36-hour pork bone broth with sous-vide black pork — best at the ocean-view window seats.", "hours": "Daily 08:00–16:00 (last order 15:00)", "addr": "494 Aewolhaean-ro", "walk": "17 min walk", "note": "", "alt": "Outdoor terrace at Eondeokjip with a sea view", "map": "https://maps.google.com/?cid=6188451565345120765", "drive": "2", "km": "1.0"}, "brooklyn": {"heading": "Brooklyn Jeju", "kr": "브루클린 제주", "tag": "Craft beer · Cocktail bar", "line": "A bar with house-brewed Brooklyn Lager plus cocktails and whisky, up in the Sin-eom hills and open late.", "hours": "Daily 19:00–02:00", "addr": "30 Sin-eomyeondae-gil, Aewol-eup, Jeju-si", "walk": "", "note": "", "alt": "Brooklyn Jeju storefront and sign lit at dusk", "map": "https://maps.google.com/?cid=11282092391023349134", "drive": "3", "km": "1.5"}, "jeongjik": {"heading": "Jeongjikhan Don", "kr": "정직한돈 본점", "tag": "Charcoal-grilled black pork", "line": "Aged black pork platter with abalone, red shrimp and house sausage, grilled over real charcoal.", "hours": "Daily 11:00–23:00 (break 15:00–17:00)", "addr": "253 Aewolhaean-ro · in front of Gonae Port", "walk": "", "note": "", "alt": "Black pork, shrimp and abalone on a charcoal grill", "map": "https://maps.google.com/?cid=6822923484371262515", "drive": "4", "km": "1.8"}, "noraba": {"heading": "Noraba", "kr": "노라바", "tag": "Seafood ramen", "line": "Seafood ramen loaded with abalone and red shrimp — a coastal-road favourite worth the wait.", "hours": "10:00–14:00 · 15:00–16:30 (Sat–Sun 15:00–17:00)", "addr": "570-1 Aewolhaean-ro", "walk": "", "note": "", "alt": "Seafood ramen topped with abalone and red shrimp", "map": "https://maps.google.com/?cid=14611107579810531592", "drive": "4", "km": "1.8"}, "dotbat": {"heading": "Dotbat", "kr": "돝밭 애월흑돼지", "tag": "Charcoal-grilled black pork", "line": "Black pork grilled with a view of the sea by Gonae Port — try the 500 g Dotbat set (belly and shoulder).", "hours": "Daily 11:30–22:00 (break 15:30–17:00)", "addr": "249 Aewolhaean-ro · in front of Gonae Port", "walk": "", "note": "", "alt": "Black pork spread with the Gonae Port sea behind", "map": "https://maps.google.com/?cid=15206167662893890547", "drive": "4", "km": "1.9"}, "aewolmom": {"heading": "Aewol Mom", "kr": "애월엄마", "tag": "Hanwoo hangover soup", "line": "Beef brisket and beef hangover soup in Hanwoo bone broth — open from 6 a.m. for an early breakfast.", "hours": "Daily 06:00–15:00 (last order 14:30)", "addr": "6699 Iljuseo-ro · west of Sin-eom Middle School", "walk": "", "note": "", "alt": "Beef brisket hangover soup bubbling in an earthen pot", "map": "https://maps.google.com/?cid=13777313040244439845", "drive": "6", "km": "2.2"}, "samyung": {"heading": "Samyung Sikdang", "kr": "삼영식당", "tag": "Mom-guk · Local", "line": "A neighbourhood mom-guk (pork and seaweed soup) diner for over 20 years — also black pork kimchi stew and braised hairtail.", "hours": "Mon–Sat 08:30–20:30 · Closed Sun", "addr": "6748 Iljuseo-ro (Sin-eom-ri 705-2)", "walk": "", "note": "", "alt": "Mom-guk and grilled hairtail spread", "map": "https://maps.google.com/?cid=17157313913378329708", "drive": "5", "km": "2.7"}, "noeulri": {"heading": "Noeulri", "kr": "노을리", "tag": "Bakery café", "line": "An ocean-view bakery café known for briquette bread, basalt cream cheese and the Noeulri ade.", "hours": "Daily 09:00–21:00", "addr": "654 Aewolhaean-ro (Gueom-ri 1219-5)", "walk": "", "note": "", "alt": "Inside Noeulri café lit in sunset tones", "map": "https://maps.google.com/?cid=7086139143146738401", "drive": "6", "km": "2.8"}, "haeseong": {"heading": "Haeseong Dotturi", "kr": "해성도뚜리", "tag": "Black pork · Tomato jjamppong", "line": "Black pork barbecue and tomato jjamppong with crab and red shrimp under one roof, with the sea across the road.", "hours": "11:30–21:30 · Closed Tue", "addr": "682 Aewolhaean-ro (Gueom-ri 1258)", "walk": "", "note": "", "alt": "Tomato jjamppong pot with crab and red shrimp", "map": "https://maps.google.com/?cid=1567673027491225379", "drive": "6", "km": "2.9"}, "port": {"heading": "Aewol Port Raw Fish House", "kr": "애월항포구횟집", "tag": "Raw fish · Seafood", "line": "Seasonal raw-fish course platters with banchan that includes old-school whole fried chicken, on the 2nd floor by Aewol Port.", "hours": "Daily 11:00–22:00", "addr": "22 Aewol-ro 11-gil, 2F", "walk": "", "note": "", "alt": "A table spread with assorted raw fish and seafood", "map": "https://maps.google.com/?cid=9368057646185579838", "drive": "9", "km": "3.9"}, "hotang": {"heading": "Hotang", "kr": "호탕", "tag": "Hong Kong-style noodles", "line": "Hong Kong-style beef brisket noodles, shrimp dumpling noodles and Dongpo pork rice in an alley by Aewol Port.", "hours": "Tue–Sat 10:00–15:00 (last order 14:30) · Closed Mon & Sun", "addr": "8 Aewol-ro 8-gil (Aewol-ri 1574-2)", "walk": "", "note": "", "alt": "A bowl of shrimp dumpling noodle soup", "map": "https://maps.google.com/?cid=18411631446441495192", "drive": "10", "km": "4.2"}, "uyeongdam": {"heading": "Uyeongdam", "kr": "우영담", "tag": "Abalone dishes", "line": "Abalone stone-pot rice, abalone stew and abalone porridge — a specialist where you mix in salted abalone innards.", "hours": "Daily 08:30–19:30", "addr": "86 Aewol-ro", "walk": "", "note": "", "alt": "A plate of abalone dishes", "map": "https://maps.google.com/?cid=2430821705231221337", "drive": "10", "km": "4.4"}, "gwanghae": {"heading": "Gwanghae", "kr": "광해 제주광해 애월본점", "tag": "Grilled & braised hairtail", "line": "Whole grilled hairtail and braised hairtail specialist, right by the sea on Aewolhaean-ro.", "hours": "Daily 10:00–20:00", "addr": "867 Aewolhaean-ro", "walk": "", "note": "", "alt": "Hairtail set meal at a window seat overlooking the sea", "map": "https://maps.google.com/?cid=7732000935006994845", "drive": "10", "km": "4.8"}, "haejigae": {"heading": "Haejigae", "kr": "해지개", "tag": "Ocean-view café", "line": "An ocean-view café with a hanok-style setting in front of Handam Beach, with a Jeju souvenir shop inside.", "hours": "Daily 09:00–21:00 (last order 20:20)", "addr": "52 Aewolbukseo-gil", "walk": "", "note": "", "alt": "Terrace seats at Haejigae looking out at the sea", "map": "https://maps.google.com/?cid=13935002671491783683", "drive": "12", "km": "5.3"}, "indian": {"heading": "Indian Kitchen", "kr": "인디언키친", "tag": "Indian curry", "line": "Butter chicken, tandoori chicken and cheese naan at a forest-side Indian restaurant on Aewon-ro.", "hours": "Daily 11:30–22:00", "addr": "191 Aewon-ro", "walk": "", "note": "", "alt": "Curry, naan and fried noodles at Indian Kitchen", "map": "https://maps.google.com/?cid=16810755058457575137", "drive": "11", "km": "5.4"}, "dal": {"heading": "Izakaya Dal", "kr": "이자카야 달", "tag": "Izakaya", "line": "An izakaya on Gamun-dong-gil serving Jeju mackerel sashimi, red shrimp and seafood small plates to go with drinks.", "hours": "Daily 17:00–01:00", "addr": "27-8 Gamun-dong-gil, Aewol-eup, Jeju-si", "walk": "", "note": "", "alt": "A plate of grilled dishes at Izakaya Dal", "map": "https://maps.google.com/?cid=4113784055058174223", "drive": "12", "km": "6.2"}, "yuji": {"heading": "Yuji Coffee Works", "kr": "유지커피웍스", "tag": "Garden café · On the way to the airport", "line": "A garden café under a centuries-old daeng-yuji tree, known for almond cream latte and the Yuji roll — on the way to the airport.", "hours": "Mon–Fri 10:30–19:00 · Sat–Sun 10:30–20:00 (last order 30 min before close)", "addr": "297 Onam-ro (Orai-dong 48-5)", "walk": "", "note": "No kids · No pets", "alt": "Garden with a centuries-old daeng-yuji tree", "map": "https://maps.google.com/?cid=17987477407188345867", "drive": "26", "km": "18.6"}};
+
   var chipsEls = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.food'));
-  function apply(f){
+  var lang = 'ko';
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+  }
+
+  /* ---------- category filter ---------- */
+  function applyFilter(f){
     chipsEls.forEach(function(c){
       var on = c.getAttribute('data-filter') === f;
       c.classList.toggle('is-on', on);
@@ -802,8 +832,194 @@ button{font-family:inherit}
     });
   }
   chipsEls.forEach(function(c){
-    c.addEventListener('click', function(){ apply(c.getAttribute('data-filter')); });
+    c.addEventListener('click', function(){ applyFilter(c.getAttribute('data-filter')); });
   });
+
+  /* ---------- capture original KO content ---------- */
+  var koHtml = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+    var k = el.getAttribute('data-i18n');
+    if (!(k in koHtml)) koHtml[k] = el.innerHTML;
+  });
+  var koAttrs = [];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-attr]'), function(el){
+    var pairs = el.getAttribute('data-i18n-attr').split(';');
+    var saved = {};
+    pairs.forEach(function(pair){
+      var bits = pair.split(':');
+      saved[bits[0]] = el.getAttribute(bits[0]) || '';
+    });
+    koAttrs.push({el:el, pairs:pairs, saved:saved});
+  });
+
+  var cardState = cards.map(function(el){
+    var q = function(sel){ return el.querySelector(sel); };
+    var h3 = q('.food-head h3');
+    var tag = q('.m-tag');
+    var line = q('.m-line');
+    var hours = q('.m-hours');
+    var addr = q('.m-addr');
+    var walk = q('.m-walk span');
+    var note = q('.m-note span');
+    var plateTxt = q('.plate-txt');
+    var plateKm = q('.plate small');
+    var photo = q('.food-photo');
+    var img = q('.food-photo img');
+    var mapBtn = q('.m-map');
+    var mapLbl = mapBtn ? mapBtn.querySelector('span') : null;
+    var insta = q('.m-insta span');
+    var score = q('.score');
+    return {
+      key: el.getAttribute('data-key'),
+      refs: {h3:h3, tag:tag, line:line, hours:hours, addr:addr, walk:walk, note:note,
+             plateTxt:plateTxt, plateKm:plateKm, photo:photo, img:img, mapBtn:mapBtn,
+             mapLbl:mapLbl, insta:insta, score:score},
+      ko: {
+        h3: h3 ? h3.innerHTML : '',
+        tag: tag ? tag.textContent : '',
+        line: line ? line.textContent : '',
+        hours: hours ? hours.textContent : '',
+        addr: addr ? addr.textContent : '',
+        walk: walk ? walk.textContent : '',
+        note: note ? note.textContent : '',
+        plateTxt: plateTxt ? plateTxt.innerHTML : '',
+        plateKm: plateKm ? plateKm.textContent : '',
+        photoHref: photo ? photo.getAttribute('href') : '',
+        photoAria: photo ? photo.getAttribute('aria-label') : '',
+        imgAlt: img ? img.getAttribute('alt') : '',
+        mapHref: mapBtn ? mapBtn.getAttribute('href') : '',
+        mapLbl: mapLbl ? mapLbl.textContent : '',
+        insta: insta ? insta.textContent : '',
+        scoreTitle: score ? score.getAttribute('title') : ''
+      },
+      en: PLACES_EN[el.getAttribute('data-key')] || null
+    };
+  });
+
+  /* ---------- language toggle (KO | EN) ---------- */
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+  function updateLangButtons(){
+    langBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    });
+  }
+  function applyLang(next){
+    lang = next === 'en' ? 'en' : 'ko';
+    var en = lang === 'en';
+    document.documentElement.lang = lang;
+    document.title = en ? CFG.titleEn : CFG.titleKo;
+    var md = document.querySelector('meta[name="description"]');
+    if (md && CFG.descKo) md.setAttribute('content', en ? CFG.descEn : CFG.descKo);
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){
+      var k = el.getAttribute('data-i18n');
+      var v = en ? I18N_EN[k] : koHtml[k];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    koAttrs.forEach(function(rec){
+      rec.pairs.forEach(function(pair){
+        var bits = pair.split(':');
+        var attr = bits[0], key = bits[1];
+        var v = en ? I18N_EN[key] : rec.saved[attr];
+        if (v !== undefined) rec.el.setAttribute(attr, v);
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-home]'), function(a){
+      a.setAttribute('href', en ? CFG.homeEn : CFG.homeKo);
+    });
+
+    chipsEls.forEach(function(c){
+      var t = c.querySelector('.chip-t');
+      if (!t) return;
+      if (en) {
+        var lbl = c.getAttribute('data-en') || '';
+        var emoji = c.getAttribute('data-emoji') || '';
+        t.textContent = emoji ? emoji + ' ' + lbl : lbl;
+      } else {
+        t.textContent = c.getAttribute('data-ko') || '';
+      }
+    });
+
+    cardState.forEach(function(st){
+      var r = st.refs, p = st.en, k = st.ko;
+      if (!p) return;
+      if (en) {
+        if (r.h3) r.h3.innerHTML = esc(p.heading) + (p.kr ? ' <span>' + esc(p.kr) + '</span>' : '');
+        if (r.tag) r.tag.textContent = p.tag;
+        if (r.line) r.line.textContent = p.line;
+        if (r.hours) r.hours.textContent = p.hours;
+        if (r.addr) r.addr.textContent = p.addr;
+        if (r.walk) r.walk.textContent = p.walk;
+        if (r.note) r.note.textContent = p.note;
+        if (r.plateTxt) r.plateTxt.innerHTML = '<span class="num">' + esc(p.drive) + '</span> min drive';
+        if (r.plateKm) r.plateKm.textContent = '· ' + p.km + ' km';
+        if (r.photo) {
+          r.photo.setAttribute('href', p.map);
+          r.photo.setAttribute('aria-label', p.heading + ' on Google Maps (opens in a new tab)');
+        }
+        if (r.img) r.img.setAttribute('alt', p.alt);
+        if (r.mapBtn) r.mapBtn.setAttribute('href', p.map);
+        if (r.mapLbl) r.mapLbl.textContent = 'Google Maps';
+        if (r.insta) r.insta.textContent = 'Instagram';
+        if (r.score) r.score.setAttribute('title', 'Google Maps rating');
+      } else {
+        if (r.h3) r.h3.innerHTML = k.h3;
+        if (r.tag) r.tag.textContent = k.tag;
+        if (r.line) r.line.textContent = k.line;
+        if (r.hours) r.hours.textContent = k.hours;
+        if (r.addr) r.addr.textContent = k.addr;
+        if (r.walk) r.walk.textContent = k.walk;
+        if (r.note) r.note.textContent = k.note;
+        if (r.plateTxt) r.plateTxt.innerHTML = k.plateTxt;
+        if (r.plateKm) r.plateKm.textContent = k.plateKm;
+        if (r.photo) {
+          r.photo.setAttribute('href', k.photoHref);
+          r.photo.setAttribute('aria-label', k.photoAria);
+        }
+        if (r.img) r.img.setAttribute('alt', k.imgAlt);
+        if (r.mapBtn) r.mapBtn.setAttribute('href', k.mapHref);
+        if (r.mapLbl) r.mapLbl.textContent = k.mapLbl;
+        if (r.insta) r.insta.textContent = k.insta;
+        if (r.score) r.score.setAttribute('title', k.scoreTitle);
+      }
+    });
+
+    updateLangButtons();
+  }
+  function readInitialLang(){
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q) {
+        q = q.toLowerCase();
+        if (q === 'en' || q === 'ko') return q;
+      }
+    } catch(e){}
+    try {
+      var s = localStorage.getItem(LANG_KEY);
+      if (s === 'en' || s === 'ko') return s;
+    } catch(e){}
+    return 'ko';
+  }
+  function saveLang(next){
+    try { localStorage.setItem(LANG_KEY, next); } catch(e){}
+    try {
+      var url = new URL(window.location.href);
+      if (next === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      window.history.replaceState(null, '', url.toString());
+    } catch(e){}
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var next = b.getAttribute('data-set-lang');
+      if (next === lang) return;
+      applyLang(next);
+      saveLang(next);
+    });
+  });
+
+  applyLang(readInitialLang());
 })();
 </script>
 </body>
